@@ -1,0 +1,275 @@
+{
+  "topics": [
+    {
+      "id": "present-perfect",
+      "number": "01",
+      "title": "Present Perfect",
+      "translation": "Thì hiện tại hoàn thành",
+      "level": "Core grammar",
+      "summary": "Learn the form, main uses and common signal words of the Present Perfect.",
+      "sections": [
+        {
+          "title": "Form",
+          "description": "The Present Perfect is formed with have or has and the past participle (V3/ed).",
+          "type": "formula",
+          "items": [
+            {
+              "label": "Affirmative",
+              "formula": "S + have/has + V3/ed",
+              "note": "Use have or has according to the subject."
+            },
+            {
+              "label": "Negative",
+              "formula": "S + have/has + not + V3/ed",
+              "note": "Place not after have or has."
+            },
+            {
+              "label": "Question",
+              "formula": "Have/Has + S + V3/ed?",
+              "note": "Move have or has before the subject."
+            }
+          ]
+        },
+        {
+          "title": "Main uses",
+          "description": "The lesson notes identify two main uses.",
+          "type": "list",
+          "items": [
+            {
+              "label": "Past action connected to the present",
+              "note": "An action began in the past and continues now, or it has a result in the present."
+            },
+            {
+              "label": "Life experience",
+              "note": "An experience is mentioned without a specific time."
+            }
+          ]
+        },
+        {
+          "title": "Signal words and their positions",
+          "description": "Notice where each signal word usually appears in a sentence.",
+          "type": "list",
+          "items": [
+            {
+              "label": "just · already · never · ever",
+              "note": "Usually between have/has and V3/ed. Already can also appear at the end of a sentence."
+            },
+            {
+              "label": "yet",
+              "note": "At the end of a sentence; commonly used in negative and question forms."
+            },
+            {
+              "label": "so far · recently · lately · up to now/present",
+              "note": "Usually at the beginning or the end of a sentence."
+            },
+            {
+              "label": "since · for",
+              "note": "Since + a point in time or a past-simple clause. For + a period of time."
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "label": "Affirmative example",
+          "sentence": "I have installed the app.",
+          "note": "Illustrative example based on the lesson formula and the technology vocabulary list."
+        },
+        {
+          "label": "Question example",
+          "sentence": "Have you charged the battery yet?",
+          "note": "Illustrative example showing question word order and yet at the end."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which formula is used for an affirmative Present Perfect sentence?",
+          "options": [
+            "S + V2/ed",
+            "S + have/has + V3/ed",
+            "Have/Has + S + V3/ed?",
+            "S + will + V"
+          ],
+          "answer": 1,
+          "explanation": "The affirmative form is S + have/has + V3/ed."
+        },
+        {
+          "question": "Which formula is used to make a Present Perfect question?",
+          "options": [
+            "S + have/has + not + V3/ed",
+            "S + V2/ed + have/has",
+            "Have/Has + S + V3/ed?",
+            "S + am/is/are + V-ing"
+          ],
+          "answer": 2,
+          "explanation": "For a question, have or has comes before the subject."
+        },
+        {
+          "question": "Where does ‘yet’ usually appear in this lesson?",
+          "options": [
+            "Between have/has and V3/ed",
+            "At the end of the sentence",
+            "Immediately before the subject",
+            "Only at the beginning"
+          ],
+          "answer": 1,
+          "explanation": "The notes say yet is placed at the end, commonly in negative sentences and questions."
+        },
+        {
+          "question": "Which expression is followed by a period of time?",
+          "options": [
+            "since",
+            "for",
+            "ever",
+            "already"
+          ],
+          "answer": 1,
+          "explanation": "Use for + a period of time. Since is used with a starting point or a past-simple clause."
+        },
+        {
+          "question": "Which is one of the main uses of the Present Perfect in the notes?",
+          "options": [
+            "A future plan with a fixed time",
+            "A repeated daily routine only",
+            "A life experience with no specific time stated",
+            "An action happening only at this exact moment"
+          ],
+          "answer": 2,
+          "explanation": "The notes include life experiences when the specific time is not stated."
+        },
+        {
+          "question": "Where do just, never and ever usually appear?",
+          "options": [
+            "Between have/has and V3/ed",
+            "At the end of every sentence",
+            "Before the subject",
+            "After the past participle only"
+          ],
+          "answer": 0,
+          "explanation": "These adverbs usually appear between have/has and the past participle."
+        }
+      ]
+    },
+    {
+      "id": "gerunds-infinitives",
+      "number": "02",
+      "title": "Gerunds & To-infinitives",
+      "translation": "V-ing và To + V",
+      "level": "Core grammar",
+      "summary": "Learn which example verbs in the notes are followed by V-ing and which are followed by To + V.",
+      "sections": [
+        {
+          "title": "Gerunds (V-ing)",
+          "description": "Use V-ing after certain verbs. The verbs below are the examples listed in your notes.",
+          "type": "list",
+          "items": [
+            {
+              "label": "enjoy",
+              "note": "Example from the notes: I enjoy reading books."
+            },
+            {
+              "label": "avoid · finish · mind · suggest",
+              "note": "These verbs are also listed as examples followed by V-ing."
+            }
+          ]
+        },
+        {
+          "title": "To-infinitives (To + V)",
+          "description": "Use To + V after certain verbs. The verbs below are the examples listed in your notes.",
+          "type": "list",
+          "items": [
+            {
+              "label": "want",
+              "note": "The notes list want as a verb followed by To + V."
+            },
+            {
+              "label": "decide · allow",
+              "note": "These verbs are also listed as examples followed by To + V."
+            }
+          ]
+        },
+        {
+          "title": "Compare the patterns",
+          "description": "Focus on the verb that comes before the V-ing or To + V form.",
+          "type": "comparison",
+          "items": [
+            {
+              "label": "V-ing pattern",
+              "formula": "enjoy + V-ing",
+              "note": "I enjoy reading books."
+            },
+            {
+              "label": "To-infinitive pattern",
+              "formula": "want + to + V",
+              "note": "The pattern follows the rule in the notes."
+            }
+          ]
+        }
+      ],
+      "examples": [
+        {
+          "label": "Example from your notes",
+          "sentence": "I enjoy reading books.",
+          "note": "The verb enjoy is followed by V-ing."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which form follows ‘enjoy’ in the lesson?",
+          "options": [
+            "V-ing",
+            "To + V",
+            "V2/ed",
+            "Have/has + V3/ed"
+          ],
+          "answer": 0,
+          "explanation": "Enjoy is one of the example verbs followed by V-ing."
+        },
+        {
+          "question": "Which group contains verbs listed with the V-ing pattern?",
+          "options": [
+            "want, decide, allow",
+            "enjoy, avoid, finish, mind, suggest",
+            "have, has, had",
+            "just, already, yet"
+          ],
+          "answer": 1,
+          "explanation": "The notes list enjoy, avoid, finish, mind and suggest as examples followed by V-ing."
+        },
+        {
+          "question": "Which form follows ‘want’ in the lesson?",
+          "options": [
+            "V-ing",
+            "V2/ed",
+            "To + V",
+            "V3/ed only"
+          ],
+          "answer": 2,
+          "explanation": "Want is listed as an example verb followed by To + V."
+        },
+        {
+          "question": "Which sentence matches the example in your notes?",
+          "options": [
+            "I enjoy to read books.",
+            "I enjoy reading books.",
+            "I enjoying read books.",
+            "I enjoy read books."
+          ],
+          "answer": 1,
+          "explanation": "The example given in the notes is: I enjoy reading books."
+        },
+        {
+          "question": "Which group contains verbs listed with the To + V pattern?",
+          "options": [
+            "enjoy, avoid, finish",
+            "mind, suggest, enjoy",
+            "want, decide, allow",
+            "just, ever, never"
+          ],
+          "answer": 2,
+          "explanation": "The notes list want, decide and allow as examples followed by To + V."
+        }
+      ]
+    }
+  ]
+}

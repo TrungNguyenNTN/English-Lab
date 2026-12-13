@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Word Rush - a fast-paced vocabulary game from English Lab.">
+    <meta name="theme-color" content="#4F46E5">
+    <title>Word Rush | English Lab</title>
+
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/game.css">
+
+    <script src="../js/app.js" defer></script>
+    <script src="../js/game.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../index.html#home" class="logo">
+                <img src="../assets/logo.png" alt="" class="logo-mark">
+                <span>English<span class="logo-highlight">Lab</span></span>
+            </a>
+
+            <nav class="navigation" aria-label="Main navigation">
+                <a href="../index.html#home">Home</a>
+                <a href="vocabulary.html">Vocabulary</a>
+                <a href="grammar.html">Grammar</a>
+            </nav>
+
+            <button
+                class="theme-toggle"
+                id="theme-toggle"
+                type="button"
+                aria-label="Switch to dark mode"
+                aria-pressed="false"
+                title="Toggle dark mode"
+            >
+                <span aria-hidden="true">☾</span>
+            </button>
+
+            <a href="../index.html#learning-paths" class="btn btn-small">All modules</a>
+        </div>
+    </header>
+
+    <main class="word-rush-page">
+        <div class="container word-rush-container">
+            <div class="game-page-toolbar">
+                <div class="game-breadcrumb">
+                    <a href="../index.html#learning-paths">Learning paths</a>
+                    <span aria-hidden="true">/</span>
+                    <span>Game Zone</span>
+                </div>
+
+                <button
+                    class="game-sound-toggle"
+                    id="sound-toggle"
+                    type="button"
+                    aria-label="Mute game sounds"
+                    aria-pressed="true"
+                    title="Turn game sounds off"
+                >
+                    <span class="game-sound-toggle__icon" id="sound-toggle-icon" aria-hidden="true">🔊</span>
+                    <span class="game-sound-toggle__label" id="sound-toggle-label">Sound on</span>
+                </button>
+            </div>
+
+            <section class="game-hero" aria-labelledby="game-title">
+                <div class="game-hero__copy">
+                    <span class="game-eyebrow"><span class="game-eyebrow__dot"></span> ENGLISH LAB · GAME ZONE</span>
+                    <h1 id="game-title">WORD <span>RUSH</span></h1>
+                    <p>60 seconds. Four choices. How many words can you recognize?</p>
+                    <div class="game-hero__tags">
+                        <span><span aria-hidden="true">⚡</span> Reflex training</span>
+                        <span><span aria-hidden="true">📚</span> Vocabulary review</span>
+                        <span><span aria-hidden="true">🔊</span> Sound effects</span>
+                    </div>
+                </div>
+                <div class="game-hero__art" aria-hidden="true">
+                    <div class="game-orbit game-orbit--one"></div>
+                    <div class="game-orbit game-orbit--two"></div>
+                    <div class="game-bolt">⚡</div>
+                    <div class="game-hero__tile game-hero__tile--a">WORD</div>
+                    <div class="game-hero__tile game-hero__tile--b">MEANING</div>
+                    <div class="game-hero__spark game-hero__spark--a">✦</div>
+                    <div class="game-hero__spark game-hero__spark--b">✧</div>
+                </div>
+            </section>
+
+            <section class="game-stats" aria-label="Personal game statistics">
+                <article class="game-stat-card">
+                    <span class="game-stat-card__icon game-stat-card__icon--purple" aria-hidden="true">🏆</span>
+                    <div>
+                        <span class="game-stat-card__label">Personal best</span>
+                        <strong id="personal-best">0</strong>
+                    </div>
+                </article>
+                <article class="game-stat-card">
+                    <span class="game-stat-card__icon game-stat-card__icon--blue" aria-hidden="true">🎮</span>
+                    <div>
+                        <span class="game-stat-card__label">Games played</span>
+                        <strong id="games-played">0</strong>
+                    </div>
+                </article>
+                <article class="game-stat-card">
+                    <span class="game-stat-card__icon game-stat-card__icon--orange" aria-hidden="true">🔥</span>
+                    <div>
+                        <span class="game-stat-card__label">Best combo</span>
+                        <strong id="personal-best-streak">0</strong>
+                    </div>
+                </article>
+            </section>
+
+            <section class="word-rush-panel" aria-live="polite">
+                <div class="game-state game-state--setup" id="game-setup">
+                    <div class="game-panel-heading">
+                        <div>
+                            <span class="game-section-label">READY, SET, GO</span>
+                            <h2>Ready for the rush?</h2>
+                            <p>Match each English word with its Vietnamese meaning before the timer runs out.</p>
+                        </div>
+                        <span class="game-timer-preview" aria-hidden="true">01:00</span>
+                    </div>
+
+                    <div class="game-setup-grid">
+                        <label class="game-topic-field" for="game-topic">
+                            <span>Vocabulary collection</span>
+                            <select id="game-topic" disabled>
+                                <option value="all">All topics</option>
+                            </select>
+                            <small id="available-words">Loading vocabulary…</small>
+                        </label>
+
+                        <div class="game-rules-card">
+                            <span class="game-rules-card__icon" aria-hidden="true">⚡</span>
+                            <div>
+                                <strong>How to play</strong>
+                                <p>Choose 1 of 4 meanings. Correct answers earn 10 points. Every 5-answer combo earns a bonus. Soft clock ticks keep the pace; bright and low tones mark your answers.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="game-setup-footer">
+                        <p><span aria-hidden="true">⌨</span> You can also press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> on your keyboard.</p>
+                        <button class="btn game-start-button" id="start-game" type="button" disabled>
+                            Start game <span aria-hidden="true">→</span>
+                        </button>
+                    </div>
+                    <p class="game-error" id="game-load-error" role="alert" hidden></p>
+                </div>
+
+                <div class="game-state game-state--playing" id="game-playing" hidden>
+                    <div class="game-hud">
+                        <div class="game-hud__timer" id="timer-card">
+                            <span class="game-hud__label">TIME LEFT</span>
+                            <strong id="time-left">60</strong>
+                            <span class="game-hud__unit">seconds</span>
+                        </div>
+                        <div class="game-hud__metric">
+                            <span class="game-hud__label">SCORE</span>
+                            <strong id="current-score">0</strong>
+                        </div>
+                        <div class="game-hud__metric game-hud__metric--combo">
+                            <span class="game-hud__label">COMBO</span>
+                            <strong><span aria-hidden="true">🔥</span> <span id="current-streak">0</span></strong>
+                        </div>
+                    </div>
+
+                    <div class="game-timer-track" aria-hidden="true">
+                        <div class="game-timer-fill" id="timer-fill"></div>
+                    </div>
+
+                    <div class="game-question-area">
+                        <div class="game-question-meta">
+                            <span id="question-topic">VOCABULARY</span>
+                            <span>Choose the correct meaning</span>
+                        </div>
+                        <div class="game-word-wrap">
+                            <span class="game-word-label">WHAT DOES THIS WORD MEAN?</span>
+                            <h2 id="question-word">invention</h2>
+                            <span class="game-word-type" id="question-type">noun</span>
+                        </div>
+
+                        <div class="game-answer-grid" id="answer-options" aria-label="Answer options">
+                            <button class="game-answer-option" type="button" data-option="0"><span class="game-answer-key">1</span><span class="game-answer-text"></span></button>
+                            <button class="game-answer-option" type="button" data-option="1"><span class="game-answer-key">2</span><span class="game-answer-text"></span></button>
+                            <button class="game-answer-option" type="button" data-option="2"><span class="game-answer-key">3</span><span class="game-answer-text"></span></button>
+                            <button class="game-answer-option" type="button" data-option="3"><span class="game-answer-key">4</span><span class="game-answer-text"></span></button>
+                        </div>
+
+                        <div class="game-feedback" id="answer-feedback" role="status" aria-live="polite"></div>
+                    </div>
+
+                    <div class="game-playing-footer">
+                        <span id="round-progress">Question 1</span>
+                        <button class="game-quit-button" id="quit-game" type="button">End game</button>
+                    </div>
+                </div>
+
+                <div class="game-state game-state--result" id="game-result" hidden>
+                    <div class="game-result-icon" id="result-icon" aria-hidden="true">🏁</div>
+                    <span class="game-section-label">ROUND COMPLETE</span>
+                    <h2 id="result-title">Nice run!</h2>
+                    <p class="game-result-description" id="result-description">You made it through the round.</p>
+
+                    <div class="game-result-score">
+                        <span>YOUR SCORE</span>
+                        <strong id="result-score">0</strong>
+                        <small>points</small>
+                    </div>
+
+                    <div class="game-result-stats">
+                        <div><strong id="result-correct">0</strong><span>Correct</span></div>
+                        <div><strong id="result-accuracy">0%</strong><span>Accuracy</span></div>
+                        <div><strong id="result-best-streak">0</strong><span>Best combo</span></div>
+                        <div><strong id="result-average-time">—</strong><span>Avg. response</span></div>
+                    </div>
+
+                    <div class="game-missed-words" id="missed-words-section" hidden>
+                        <h3>Words to review</h3>
+                        <p>These are the words you missed this round.</p>
+                        <ul id="missed-words-list"></ul>
+                    </div>
+
+                    <div class="game-result-actions">
+                        <button class="btn game-start-button" id="play-again" type="button">Play again <span aria-hidden="true">↻</span></button>
+                        <button class="game-secondary-button" id="change-topic" type="button">Change topic</button>
+                        <a class="game-secondary-link" href="vocabulary.html">Study vocabulary <span aria-hidden="true">→</span></a>
+                    </div>
+                </div>
+            </section>
+
+            <p class="game-footnote"><span aria-hidden="true">✦</span> Word Rush uses the words in your Vocabulary collection, including your own words and topics saved in this browser.</p>
+        </div>
+    </main>
+
+    <footer class="site-footer game-footer">
+        <div class="container footer-content">
+            <a href="../index.html#home" class="logo footer-logo">
+                <img src="../assets/logo.png" alt="" class="logo-mark">
+                <span>English<span class="logo-highlight">Lab</span></span>
+            </a>
+            <p>Learn today. Improve tomorrow.</p>
+            <p class="copyright">&copy; 2026 English Lab. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

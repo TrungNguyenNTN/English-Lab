@@ -1,0 +1,233 @@
+{
+  "title": "Technology and everyday English",
+  "categories": [
+    {
+      "id": "technology",
+      "name": "Inventions & technology"
+    },
+    {
+      "id": "hardware-software",
+      "name": "Hardware & software"
+    },
+    {
+      "id": "actions",
+      "name": "Actions & activities"
+    },
+    {
+      "id": "expressions",
+      "name": "Common expressions"
+    }
+  ],
+  "words": [
+    {
+      "id": "invention",
+      "term": "invention",
+      "type": "noun",
+      "meaning": "sự phát minh, vật phát minh",
+      "category": "technology"
+    },
+    {
+      "id": "device",
+      "term": "device",
+      "type": "noun",
+      "meaning": "thiết bị",
+      "category": "technology"
+    },
+    {
+      "id": "smartphone",
+      "term": "smartphone",
+      "type": "noun",
+      "meaning": "điện thoại thông minh",
+      "category": "technology"
+    },
+    {
+      "id": "laptop",
+      "term": "laptop",
+      "type": "noun",
+      "meaning": "máy tính xách tay",
+      "category": "technology"
+    },
+    {
+      "id": "e-reader",
+      "term": "e-reader",
+      "type": "noun",
+      "meaning": "máy đọc sách điện tử",
+      "category": "technology"
+    },
+    {
+      "id": "3d-printing",
+      "term": "3D printing",
+      "type": "noun",
+      "meaning": "in 3D",
+      "category": "technology"
+    },
+    {
+      "id": "driverless-car",
+      "term": "driverless car",
+      "type": "noun",
+      "meaning": "xe tự lái",
+      "category": "technology"
+    },
+    {
+      "id": "artificial-intelligence-ai",
+      "term": "artificial intelligence (AI)",
+      "type": "noun",
+      "meaning": "trí tuệ nhân tạo",
+      "category": "technology"
+    },
+    {
+      "id": "robot-chatbot",
+      "term": "robot / chatbot",
+      "type": "noun",
+      "meaning": "rô-bốt / phần mềm trò chuyện tự động",
+      "category": "technology"
+    },
+    {
+      "id": "hardware",
+      "term": "hardware",
+      "type": "noun",
+      "meaning": "phần cứng",
+      "category": "hardware-software"
+    },
+    {
+      "id": "software",
+      "term": "software",
+      "type": "noun",
+      "meaning": "phần mềm",
+      "category": "hardware-software"
+    },
+    {
+      "id": "app-application",
+      "term": "app / application",
+      "type": "noun",
+      "meaning": "ứng dụng",
+      "category": "hardware-software"
+    },
+    {
+      "id": "processor-speed",
+      "term": "processor speed",
+      "type": "noun",
+      "meaning": "tốc độ bộ xử lý",
+      "category": "hardware-software"
+    },
+    {
+      "id": "ram",
+      "term": "RAM",
+      "type": "noun",
+      "meaning": "bộ nhớ truy cập ngẫu nhiên",
+      "category": "hardware-software"
+    },
+    {
+      "id": "storage-space",
+      "term": "storage space",
+      "type": "noun",
+      "meaning": "dung lượng lưu trữ",
+      "category": "hardware-software"
+    },
+    {
+      "id": "battery",
+      "term": "battery",
+      "type": "noun",
+      "meaning": "pin",
+      "category": "hardware-software"
+    },
+    {
+      "id": "screen-size",
+      "term": "screen size",
+      "type": "noun",
+      "meaning": "kích thước màn hình",
+      "category": "hardware-software"
+    },
+    {
+      "id": "install",
+      "term": "install",
+      "type": "verb",
+      "meaning": "cài đặt",
+      "category": "actions"
+    },
+    {
+      "id": "charge",
+      "term": "charge",
+      "type": "verb",
+      "meaning": "sạc pin",
+      "category": "actions"
+    },
+    {
+      "id": "display",
+      "term": "display",
+      "type": "verb",
+      "meaning": "hiển thị",
+      "category": "actions"
+    },
+    {
+      "id": "control",
+      "term": "control",
+      "type": "verb",
+      "meaning": "điều khiển",
+      "category": "actions"
+    },
+    {
+      "id": "communicate",
+      "term": "communicate",
+      "type": "verb",
+      "meaning": "giao tiếp",
+      "category": "actions"
+    },
+    {
+      "id": "experiment",
+      "term": "experiment",
+      "type": "verb",
+      "meaning": "thử nghiệm",
+      "category": "actions"
+    },
+    {
+      "id": "educational-apps",
+      "term": "educational apps",
+      "type": "expression",
+      "meaning": "ứng dụng giáo dục",
+      "category": "expressions"
+    },
+    {
+      "id": "traffic-information-collection",
+      "term": "traffic information collection",
+      "type": "expression",
+      "meaning": "thu thập thông tin giao thông",
+      "category": "expressions"
+    },
+    {
+      "id": "charge-the-battery",
+      "term": "charge the battery",
+      "type": "expression",
+      "meaning": "sạc pin",
+      "category": "expressions"
+    },
+    {
+      "id": "install-run-software",
+      "term": "install / run software (or apps)",
+      "type": "expression",
+      "meaning": "cài đặt / chạy phần mềm (hoặc ứng dụng)",
+      "category": "expressions"
+    },
+    {
+      "id": "make-life-easier",
+      "term": "make life easier / more convenient",
+      "type": "expression",
+      "meaning": "làm cho cuộc sống dễ dàng / tiện lợi hơn",
+      "category": "expressions"
+    },
+    {
+      "id": "since-time-point",
+      "term": "since + time point / clause",
+      "type": "expression",
+      "meaning": "kể từ khi...",
+      "category": "expressions"
+    },
+    {
+      "id": "for-period-of-time",
+      "term": "for + period of time",
+      "type": "expression",
+      "meaning": "trong khoảng thời gian...",
+      "category": "expressions"
+    }
+  ]
+}

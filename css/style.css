@@ -1,0 +1,1560 @@
+
+/* ========================================
+   1. Global styles
+======================================== */
+
+:root {
+    --primary-color: #4f46e5;
+    --primary-dark: #3730a3;
+    --text-color: #1e293b;
+    --muted-color: #64748b;
+    --background-color: #f8fafc;
+    --white: #ffffff;
+    --border-color: #e2e8f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--background-color);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: min(1120px, calc(100% - 40px));
+    margin: 0 auto;
+}
+
+
+/* ========================================
+   2. Reusable components
+======================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 13px 22px;
+
+    background-color: var(--primary-color);
+    color: var(--white);
+
+    border-radius: 10px;
+    font-weight: 600;
+
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn-small {
+    padding: 10px 17px;
+    font-size: 14px;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--primary-color);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+
+/* ========================================
+   3. Header
+======================================== */
+
+.site-header {
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header-inner {
+    min-height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.logo-highlight {
+    color: var(--primary-color);
+}
+
+/* Logo image */
+.logo-mark {
+    display: block;
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.navigation a {
+    color: var(--muted-color);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.navigation a:hover {
+    color: var(--primary-color);
+}
+
+
+/* ========================================
+   4. Hero section
+======================================== */
+
+.hero {
+    padding: 90px 0;
+
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            #e0e7ff 0,
+            transparent 35%
+        ),
+        var(--background-color);
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.hero-text h1 {
+    max-width: 600px;
+    margin: 18px 0;
+
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+}
+
+.hero-text h1 span {
+    color: var(--primary-color);
+}
+
+.hero-text > p {
+    max-width: 520px;
+    color: var(--muted-color);
+    font-size: 17px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 30px;
+}
+
+.text-link {
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.text-link:hover {
+    color: var(--primary-color);
+}
+
+
+/* Hero illustration */
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+}
+
+.hero-visual .learning-card {
+    width: 100%;
+    max-width: 380px;
+
+    padding: 30px;
+
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+
+    box-shadow: 0 20px 50px rgba(30, 41, 59, 0.08);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-label {
+    color: var(--muted-color);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.card-symbol {
+    color: #f59e0b;
+    font-size: 24px;
+}
+
+.card-illustration {
+    display: grid;
+    place-items: center;
+
+    height: 170px;
+    margin: 25px 0;
+
+    background-color: #eef2ff;
+    border-radius: 14px;
+}
+
+.card-illustration span {
+    font-size: 80px;
+}
+
+.hero-visual h2 {
+    font-size: 21px;
+}
+
+.hero-visual p {
+    margin-top: 8px;
+    color: var(--muted-color);
+    font-size: 14px;
+}
+
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.card-tags span {
+    padding: 6px 10px;
+
+    background-color: #eef2ff;
+    color: var(--primary-color);
+
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   5. Learning paths
+======================================== */
+
+.learning-section {
+    padding: 90px 0;
+    background-color: var(--white);
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    margin: 12px 0;
+    font-size: 34px;
+}
+
+.section-heading p {
+    color: var(--muted-color);
+}
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.learning-card {
+    padding: 25px;
+
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s,
+        border-color 0.2s;
+}
+
+.learning-card:hover {
+    transform: translateY(-5px);
+    border-color: #c7d2fe;
+    box-shadow: 0 12px 30px rgba(30, 41, 59, 0.07);
+}
+
+.learning-icon {
+    display: grid;
+    place-items: center;
+
+    width: 52px;
+    height: 52px;
+
+    margin-bottom: 20px;
+
+    border-radius: 12px;
+    font-size: 26px;
+}
+
+.vocabulary-icon {
+    background-color: #eff6ff;
+}
+
+.grammar-icon {
+    background-color: #f5f3ff;
+}
+
+.listening-icon {
+    background-color: #ecfdf5;
+}
+
+.reading-icon {
+    background-color: #fff7ed;
+}
+
+.learning-card h3 {
+    margin-bottom: 10px;
+    font-size: 19px;
+}
+
+.learning-card p {
+    min-height: 90px;
+    color: var(--muted-color);
+    font-size: 14px;
+}
+
+.coming-soon {
+    display: inline-block;
+    margin-top: 15px;
+
+    color: var(--primary-color);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   6. About section
+======================================== */
+
+.about-section {
+    padding: 90px 0;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.about-heading h2 {
+    max-width: 450px;
+    margin-top: 15px;
+
+    font-size: 38px;
+    line-height: 1.2;
+}
+
+.about-heading h2 span {
+    color: var(--primary-color);
+}
+
+.about-text p {
+    margin-bottom: 16px;
+    color: var(--muted-color);
+}
+
+
+/* ========================================
+   7. Call to action
+======================================== */
+
+.cta-section {
+    padding: 70px 0;
+
+    background-color: var(--primary-color);
+    color: var(--white);
+
+    text-align: center;
+}
+
+.cta-content h2 {
+    font-size: 32px;
+}
+
+.cta-content p {
+    margin: 12px 0 25px;
+    color: #e0e7ff;
+}
+
+.btn-light {
+    background-color: var(--white);
+    color: var(--primary-color);
+}
+
+.btn-light:hover {
+    background-color: #eef2ff;
+    color: var(--primary-dark);
+}
+
+
+/* ========================================
+   8. Footer
+======================================== */
+
+.site-footer {
+    padding: 35px 0;
+    background-color: #111827;
+    color: var(--white);
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-logo {
+    color: var(--white);
+}
+
+.footer-content > p {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+.footer-content .copyright {
+    width: 100%;
+    padding-top: 20px;
+
+    border-top: 1px solid #374151;
+    color: #94a3b8;
+
+    text-align: center;
+    font-size: 12px;
+}
+
+
+/* ========================================
+   9. Responsive design
+======================================== */
+
+@media (max-width: 900px) {
+
+    .hero-content {
+        gap: 35px;
+    }
+
+    .learning-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-content {
+        gap: 35px;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .header-inner {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 15px 0;
+    }
+
+    .navigation {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .navigation a {
+        font-size: 13px;
+    }
+
+    .hero {
+        padding: 60px 0;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .hero-text h1 {
+        font-size: 40px;
+    }
+
+    .learning-section,
+    .about-section {
+        padding: 65px 0;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .learning-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .learning-card p {
+        min-height: auto;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .about-heading h2 {
+        font-size: 32px;
+    }
+
+    .cta-content h2 {
+        font-size: 27px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+/* ========================================
+   10. Accessibility
+======================================== */
+
+a:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ========================================
+   ENGLISH LAB - VISUAL REFINEMENT
+======================================== */
+
+/* 1. Overall appearance */
+
+:root {
+    --primary-color: #4f46e5;
+    --primary-dark: #3730a3;
+    --text-color: #17203b;
+    --muted-color: #68738c;
+    --background-color: #f8f9ff;
+    --border-color: #e9eaf5;
+}
+
+body {
+    line-height: 1.7;
+    background: #f8f9ff;
+    color: var(--text-color);
+}
+
+::selection {
+    background: #c7d2fe;
+    color: #312e81;
+}
+
+
+/* 2. Header */
+
+.site-header {
+    background: rgba(255, 255, 255, 0.92);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+    box-shadow: 0 4px 20px rgba(30, 41, 59, 0.035);
+}
+
+.header-inner {
+    min-height: 82px;
+}
+
+.logo {
+    font-size: 23px;
+    letter-spacing: -0.7px;
+}
+
+.logo-mark {
+    width: 46px;
+    height: 46px;
+}
+
+.navigation {
+    gap: 36px;
+}
+
+.navigation a {
+    font-size: 14px;
+    transition: color 0.25s ease;
+}
+
+
+/* 3. Buttons */
+
+.btn {
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.17);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(79, 70, 229, 0.24);
+}
+
+.btn-small {
+    padding: 11px 20px;
+}
+
+
+/* 4. Hero section */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 110px 0;
+
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(129, 140, 248, 0.19),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 5% 90%,
+            rgba(196, 181, 253, 0.16),
+            transparent 30%
+        ),
+        linear-gradient(135deg, #fafaff, #f0f2ff);
+}
+
+.hero-content {
+    gap: 75px;
+}
+
+.hero-text .eyebrow {
+    padding: 8px 14px;
+    background: #e9eaff;
+    border: 1px solid #dfe1ff;
+    border-radius: 30px;
+    font-size: 11px;
+}
+
+.hero-text h1 {
+    font-size: clamp(42px, 5vw, 62px);
+    letter-spacing: -2.3px;
+    line-height: 1.13;
+    margin: 24px 0;
+}
+
+.hero-text h1 span {
+    background: linear-gradient(
+        90deg,
+        #4f46e5,
+        #818cf8
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-text > p {
+    max-width: 490px;
+    font-size: 16px;
+    line-height: 1.85;
+    color: #65708a;
+}
+
+
+/* 5. Hero learning card */
+
+.hero-visual {
+    position: relative;
+    isolation: isolate;
+}
+
+.hero-visual::before {
+    content: "";
+
+    position: absolute;
+    z-index: -1;
+
+    width: 330px;
+    height: 330px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg,
+        #c7d2fe,
+        #e9d5ff
+    );
+
+    filter: blur(2px);
+    opacity: 0.7;
+}
+
+.hero-visual .learning-card {
+    max-width: 390px;
+    padding: 34px;
+
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 26px;
+
+    background: rgba(255, 255, 255, 0.95);
+
+    box-shadow:
+        0 25px 60px rgba(79, 70, 229, 0.12),
+        0 5px 15px rgba(30, 41, 59, 0.04);
+}
+
+.card-illustration {
+    background: linear-gradient(
+        135deg,
+        #eef2ff,
+        #e5e7ff
+    );
+
+    border-radius: 20px;
+}
+
+.card-illustration span {
+    transition: transform 0.3s ease;
+}
+
+.hero-visual .learning-card:hover .card-illustration span {
+    transform: scale(1.12) rotate(-5deg);
+}
+
+.card-tags span {
+    border-radius: 30px;
+    padding: 7px 12px;
+}
+
+
+/* 6. Learning section */
+
+.learning-section {
+    padding: 105px 0;
+    background: #ffffff;
+}
+
+.section-heading {
+    max-width: 650px;
+    margin: 0 auto 55px;
+}
+
+.section-heading .eyebrow,
+.about-heading .eyebrow {
+    padding: 7px 13px;
+    background: #eef0ff;
+    border-radius: 30px;
+}
+
+.section-heading h2 {
+    margin-top: 17px;
+    font-size: clamp(28px, 4vw, 37px);
+    letter-spacing: -1.2px;
+}
+
+.section-heading p {
+    margin-top: 10px;
+    color: var(--muted-color);
+    line-height: 1.8;
+}
+
+
+/* Learning cards */
+
+.learning-grid {
+    gap: 24px;
+}
+
+.learning-grid .learning-card {
+    position: relative;
+    overflow: hidden;
+
+    padding: 28px 25px;
+
+    min-height: 290px;
+
+    background: #ffffff;
+    border: 1px solid #e9eaf5;
+    border-radius: 20px;
+
+    box-shadow: 0 5px 20px rgba(30, 41, 59, 0.035);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.learning-grid .learning-card::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 4px;
+
+    background: linear-gradient(
+        90deg,
+        #4f46e5,
+        #a78bfa
+    );
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition: transform 0.3s ease;
+}
+
+.learning-grid .learning-card:hover::before {
+    transform: scaleX(1);
+}
+
+.learning-grid .learning-card.reveal.is-visible:hover {
+    transform: translateY(-8px);
+    border-color: #c7d2fe;
+
+    box-shadow: 0 18px 40px rgba(79, 70, 229, 0.11);
+}
+
+.learning-icon {
+    width: 58px;
+    height: 58px;
+
+    border-radius: 16px;
+
+    transition: transform 0.3s ease;
+}
+
+.learning-grid .learning-card:hover .learning-icon {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.learning-card h3 {
+    margin-top: 5px;
+    font-size: 20px;
+    letter-spacing: -0.4px;
+}
+
+.learning-grid .learning-card p {
+    min-height: 85px;
+    margin-top: 8px;
+
+    color: #748096;
+    line-height: 1.75;
+}
+
+.coming-soon {
+    padding: 6px 12px;
+
+    background: #eef0ff;
+    color: #4f46e5;
+
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 0.3px;
+}
+
+
+/* 7. About section */
+
+.about-section {
+    padding: 105px 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f5f6ff,
+            #f9f9ff
+        );
+}
+
+.about-content {
+    padding: 55px;
+
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #ececff;
+    border-radius: 25px;
+
+    box-shadow: 0 10px 35px rgba(79, 70, 229, 0.045);
+}
+
+.about-heading h2 {
+    font-size: 40px;
+    letter-spacing: -1.5px;
+}
+
+.about-text p {
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+
+/* 8. CTA section */
+
+.cta-section {
+    padding: 35px 0 100px;
+    background: #f9f9ff;
+}
+
+.cta-content {
+    padding: 70px 25px;
+
+    border-radius: 28px;
+
+    background: linear-gradient(
+        120deg,
+        #4338ca,
+        #6366f1,
+        #818cf8
+    );
+
+    box-shadow: 0 20px 45px rgba(79, 70, 229, 0.2);
+
+    overflow: hidden;
+}
+
+.cta-content h2 {
+    font-size: clamp(27px, 4vw, 36px);
+    letter-spacing: -1px;
+}
+
+.cta-content p {
+    color: #e0e7ff;
+}
+
+
+/* 9. Footer */
+
+.site-footer {
+    background: #171b35;
+    padding: 45px 0 30px;
+}
+
+.footer-logo {
+    color: #ffffff;
+}
+
+.footer-content > p {
+    color: #c2c9dd;
+}
+
+.footer-content .copyright {
+    border-color: rgba(255, 255, 255, 0.12);
+    color: #929bb5;
+}
+
+
+/* 10. Responsive refinements */
+
+@media (max-width: 900px) {
+
+    .hero-content {
+        gap: 45px;
+    }
+
+    .about-content {
+        padding: 35px;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .hero {
+        padding: 70px 0;
+    }
+
+    .hero-text h1 {
+        font-size: 42px;
+    }
+
+    .hero-content {
+        gap: 50px;
+    }
+
+    .learning-section,
+    .about-section {
+        padding: 70px 0;
+    }
+
+    .about-content {
+        padding: 28px 22px;
+    }
+
+    .about-heading h2 {
+        font-size: 32px;
+    }
+
+    .cta-section {
+        padding-bottom: 70px;
+    }
+
+    .cta-content {
+        padding: 50px 20px;
+        border-radius: 20px;
+    }
+
+}
+
+
+/* 11. Keyboard accessibility */
+
+.btn:focus-visible,
+.navigation a:focus-visible,
+.logo:focus-visible,
+.text-link:focus-visible {
+    outline: 3px solid #a5b4fc;
+    outline-offset: 4px;
+}
+
+/* ========================================
+   DARK MODE
+======================================== */
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+
+    --primary-color: #6366f1;
+    --primary-dark: #4f46e5;
+
+    --text-color: #eef2ff;
+    --muted-color: #a5aec7;
+
+    --background-color: #0d1224;
+    --border-color: #2b3451;
+}
+
+/* Toggle button */
+
+.theme-toggle {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+
+    background: transparent;
+    color: var(--text-color);
+
+    font-size: 22px;
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease,
+        color 0.25s ease;
+}
+
+.theme-toggle:hover {
+    background: #eef0ff;
+    color: #4f46e5;
+    transform: rotate(-12deg);
+}
+
+
+/* Body and header */
+
+html[data-theme="dark"] body {
+    background: #0d1224;
+    color: #eef2ff;
+}
+
+html[data-theme="dark"] .site-header {
+    background: rgba(20, 24, 45, 0.94);
+    border-color: #2b3451;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+html[data-theme="dark"] .navigation a {
+    color: #c2c9df;
+}
+
+html[data-theme="dark"] .navigation a:hover {
+    color: #a5b4fc;
+}
+
+html[data-theme="dark"] .logo-highlight {
+    color: #a5b4fc;
+}
+
+html[data-theme="dark"] .text-link {
+    color: #c7d2fe;
+}
+
+
+/* Hero */
+
+html[data-theme="dark"] .hero {
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(99, 102, 241, 0.19),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 5% 90%,
+            rgba(139, 92, 246, 0.12),
+            transparent 30%
+        ),
+        #11172e;
+}
+
+html[data-theme="dark"] .hero-text h1 {
+    color: #f1f5ff;
+}
+
+html[data-theme="dark"] .hero-text .eyebrow {
+    background: #252b50;
+    border-color: #383e70;
+    color: #a5b4fc;
+}
+
+html[data-theme="dark"] .hero-text > p {
+    color: #a5aec7;
+}
+
+
+/* Hero card */
+
+html[data-theme="dark"] .hero-visual .learning-card {
+    background: #191f38;
+    border-color: #343c5d;
+
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.22);
+}
+
+html[data-theme="dark"] .hero-visual h2 {
+    color: #eef2ff;
+}
+
+html[data-theme="dark"] .hero-visual p,
+html[data-theme="dark"] .card-label {
+    color: #a5aec7;
+}
+
+html[data-theme="dark"] .card-illustration {
+    background: #282e52;
+}
+
+html[data-theme="dark"] .card-tags span {
+    background: #2b3159;
+    color: #c7d2fe;
+}
+
+
+/* Learning paths */
+
+html[data-theme="dark"] .learning-section {
+    background: #0d1224;
+}
+
+html[data-theme="dark"] .section-heading h2,
+html[data-theme="dark"] .learning-card h3 {
+    color: #eef2ff;
+}
+
+html[data-theme="dark"] .section-heading p {
+    color: #a5aec7;
+}
+
+html[data-theme="dark"] .section-heading .eyebrow,
+html[data-theme="dark"] .about-heading .eyebrow {
+    background: #252b50;
+    color: #a5b4fc;
+}
+
+html[data-theme="dark"] .learning-grid .learning-card {
+    background: #171d34;
+    border-color: #2b3451;
+}
+
+html[data-theme="dark"] .learning-grid .learning-card:hover {
+    border-color: #6366f1;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="dark"] .learning-grid .learning-card p {
+    color: #a5aec7;
+}
+
+html[data-theme="dark"] .vocabulary-icon {
+    background: #202d4b;
+}
+
+html[data-theme="dark"] .grammar-icon {
+    background: #30274e;
+}
+
+html[data-theme="dark"] .listening-icon {
+    background: #173a39;
+}
+
+html[data-theme="dark"] .reading-icon {
+    background: #44302b;
+}
+
+html[data-theme="dark"] .coming-soon {
+    background: #292e57;
+    color: #c7d2fe;
+}
+
+
+/* About */
+
+html[data-theme="dark"] .about-section {
+    background: #11172e;
+}
+
+html[data-theme="dark"] .about-content {
+    background: #191f38;
+    border-color: #303856;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] .about-heading h2 {
+    color: #eef2ff;
+}
+
+html[data-theme="dark"] .about-text p {
+    color: #a5aec7;
+}
+
+
+/* CTA */
+
+html[data-theme="dark"] .cta-section {
+    background: #11172e;
+}
+
+html[data-theme="dark"] .cta-content {
+    background: linear-gradient(
+        120deg,
+        #3730a3,
+        #4f46e5,
+        #6366f1
+    );
+}
+
+
+/* Footer */
+
+html[data-theme="dark"] .site-footer {
+    background: #080c19;
+}
+
+html[data-theme="dark"] .footer-content > p {
+    color: #a5aec7;
+}
+
+html[data-theme="dark"] .footer-content .copyright {
+    border-color: #252b40;
+    color: #7e8aa8;
+}
+
+
+/* Toggle hover in dark mode */
+
+html[data-theme="dark"] .theme-toggle:hover {
+    background: #252b50;
+    color: #c7d2fe;
+}
+
+/* ========================================
+   FLOATING PILL NAVBAR
+======================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    padding: 14px 0;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+
+.header-inner {
+    position: relative;
+    isolation: isolate;
+
+    width: min(1080px, calc(100% - 32px));
+    min-height: 70px;
+
+    margin: 0 auto;
+    padding: 10px 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+
+    /* Glassmorphism */
+    background: rgba(255, 255, 255, 0.58);
+
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 999px;
+
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+
+    box-shadow:
+        0 8px 32px rgba(31, 38, 135, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+/* Soft purple glow behind the panel */
+.header-inner::before {
+    content: "";
+
+    position: absolute;
+    z-index: 0;
+    inset: -10px;
+
+    border-radius: inherit;
+
+    background: rgba(99, 102, 241, 0.13);
+    filter: blur(22px);
+
+    pointer-events: none;
+}
+
+/* Keep navbar content above the glow */
+.header-inner > * {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* Navigation */
+
+.navigation {
+    flex: 1;
+    justify-content: center;
+    gap: 30px;
+}
+
+/* Dark mode button */
+
+.theme-toggle {
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* Keep CTA in one line */
+
+.header-inner .btn-small {
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   DARK MODE
+======================================== */
+
+html[data-theme="dark"] .site-header {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] .header-inner {
+    background: rgba(20, 24, 45, 0.88);
+
+    border-color: rgba(129, 140, 248, 0.2);
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.25),
+        0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+html[data-theme="dark"] .theme-toggle {
+    border-color: #394263;
+}
+
+
+html[data-theme="dark"] .header-inner {
+    background: rgba(20, 24, 45, 0.58);
+
+    border-color: rgba(165, 180, 252, 0.16);
+
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="dark"] .header-inner::before {
+    background: rgba(99, 102, 241, 0.18);
+}
+
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 650px) {
+
+    .site-header {
+        padding: 8px 0;
+    }
+
+    .header-inner {
+        width: calc(100% - 24px);
+        min-height: auto;
+
+        padding: 12px 14px;
+
+        gap: 12px;
+        border-radius: 24px;
+
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        font-size: 19px;
+        gap: 7px;
+    }
+
+    .logo-mark {
+        width: 38px;
+        height: 38px;
+    }
+
+    .theme-toggle {
+        width: 38px;
+        height: 38px;
+    }
+
+    .header-inner .btn-small {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .navigation {
+        order: 3;
+
+        flex-basis: 100%;
+        width: 100%;
+
+        justify-content: space-around;
+        gap: 8px;
+
+        padding-top: 12px;
+        border-top: 1px solid var(--border-color);
+    }
+}
+
+
+/* Game Zone */
+.game-icon {
+    background-color: #fff7ed;
+}
+
+/* My Progress */
+.progress-icon {
+    background-color: #ecfdf5;
+}
+
+/* Dark Mode */
+html[data-theme="dark"] .game-icon {
+    background-color: #44302b;
+}
+
+html[data-theme="dark"] .progress-icon {
+    background-color: #173a39;
+}

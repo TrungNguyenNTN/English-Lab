@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track your English Lab vocabulary, grammar and Word Rush progress.">
+    <meta name="theme-color" content="#4F46E5">
+    <title>My Progress | English Lab</title>
+
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/progress.css">
+    <script src="../js/progress.js" defer></script>
+</head>
+<body>
+    <header class="site-header progress-site-header">
+        <div class="container header-inner">
+            <a href="../index.html#home" class="logo">
+                <img src="../assets/logo.png" alt="" class="logo-mark">
+                <span>English<span class="logo-highlight">Lab</span></span>
+            </a>
+
+            <nav class="navigation progress-navigation" aria-label="Main navigation">
+                <a href="../index.html#home">Home</a>
+                <a href="vocabulary.html">Vocabulary</a>
+                <a href="grammar.html">Grammar</a>
+                <a href="game.html">Word Rush</a>
+            </nav>
+
+            <button
+                class="theme-toggle"
+                id="theme-toggle"
+                type="button"
+                aria-label="Switch to dark mode"
+                aria-pressed="false"
+                title="Toggle dark mode"
+            >
+                <span aria-hidden="true">☾</span>
+            </button>
+
+            <a href="../index.html#learning-paths" class="btn btn-small">Explore</a>
+        </div>
+    </header>
+
+    <main class="progress-main">
+        <div class="container progress-container">
+            <section class="progress-hero">
+                <div class="progress-hero__copy">
+                    <span class="progress-eyebrow">YOUR ENGLISH LEARNING JOURNEY</span>
+                    <h1>Your progress,<br><span>at a glance.</span></h1>
+                    <p>See what you have learned, what needs a little more practice, and how far you have come.</p>
+                </div>
+                <div class="progress-hero__visual" aria-hidden="true">
+                    <div class="progress-orbit progress-orbit--one"></div>
+                    <div class="progress-orbit progress-orbit--two"></div>
+                    <div class="progress-hero__icon">📈</div>
+                    <span class="progress-float progress-float--one">✦</span>
+                    <span class="progress-float progress-float--two">+1</span>
+                </div>
+            </section>
+
+            <aside class="local-data-notice" aria-label="Progress storage information">
+                <span class="local-data-notice__icon" aria-hidden="true">🔒</span>
+                <p><strong>Your progress stays on this browser.</strong> No account or sign-in is required. Data is read from the progress saved by Vocabulary, Grammar and Word Rush on this device.</p>
+            </aside>
+
+            <section class="overview-grid" aria-label="Learning overview">
+                <article class="overview-card overview-card--vocabulary">
+                    <span class="overview-card__icon" aria-hidden="true">📖</span>
+                    <span class="overview-card__label">Words learned</span>
+                    <strong class="overview-card__value" id="overview-vocab">—</strong>
+                    <span class="overview-card__hint" id="overview-vocab-hint">Loading vocabulary…</span>
+                </article>
+                <article class="overview-card overview-card--grammar">
+                    <span class="overview-card__icon" aria-hidden="true">✍️</span>
+                    <span class="overview-card__label">Grammar topics</span>
+                    <strong class="overview-card__value" id="overview-grammar">—</strong>
+                    <span class="overview-card__hint" id="overview-grammar-hint">Loading lessons…</span>
+                </article>
+                <article class="overview-card overview-card--games">
+                    <span class="overview-card__icon" aria-hidden="true">🎮</span>
+                    <span class="overview-card__label">Games played</span>
+                    <strong class="overview-card__value" id="overview-games">—</strong>
+                    <span class="overview-card__hint" id="overview-games-hint">Word Rush rounds</span>
+                </article>
+                <article class="overview-card overview-card--points">
+                    <span class="overview-card__icon" aria-hidden="true">🏆</span>
+                    <span class="overview-card__label">Word Rush best</span>
+                    <strong class="overview-card__value" id="overview-best-score">—</strong>
+                    <span class="overview-card__hint">Personal best score</span>
+                </article>
+            </section>
+
+            <div class="progress-section-heading">
+                <div>
+                    <span class="progress-eyebrow">YOUR LEARNING AREAS</span>
+                    <h2>Progress by module</h2>
+                </div>
+                <button class="progress-refresh-button" id="refresh-progress" type="button">
+                    <span aria-hidden="true">↻</span> Refresh
+                </button>
+            </div>
+
+            <section class="module-grid" aria-label="Module progress">
+                <article class="module-card module-card--vocabulary">
+                    <div class="module-card__header">
+                        <div class="module-card__title-wrap">
+                            <span class="module-card__icon" aria-hidden="true">📖</span>
+                            <div>
+                                <h3>Vocabulary</h3>
+                                <p>Build and review your word collection.</p>
+                            </div>
+                        </div>
+                        <a href="vocabulary.html" class="module-card__link">Open <span aria-hidden="true">→</span></a>
+                    </div>
+
+                    <div class="module-progress-summary">
+                        <div>
+                            <strong id="vocab-learned">—</strong>
+                            <span>of <span id="vocab-total">—</span> words marked learned</span>
+                        </div>
+                        <strong class="module-progress-percent" id="vocab-percent">—</strong>
+                    </div>
+                    <div class="progress-bar" role="progressbar" aria-label="Vocabulary learned progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="vocab-progress-track">
+                        <span id="vocab-progress-fill"></span>
+                    </div>
+
+                    <div class="mini-stat-grid">
+                        <div><strong id="vocab-due">—</strong><span>Due for review</span></div>
+                        <div><strong id="vocab-upcoming">—</strong><span>Scheduled later</span></div>
+                        <div><strong id="vocab-new">—</strong><span>Not scheduled</span></div>
+                    </div>
+
+                    <div class="module-detail-block">
+                        <h4>Topics</h4>
+                        <div class="topic-progress-list" id="vocab-topic-list">
+                            <p class="empty-inline">Loading your vocabulary topics…</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="module-card module-card--grammar">
+                    <div class="module-card__header">
+                        <div class="module-card__title-wrap">
+                            <span class="module-card__icon" aria-hidden="true">✍️</span>
+                            <div>
+                                <h3>Grammar</h3>
+                                <p>Review lessons and practice results.</p>
+                            </div>
+                        </div>
+                        <a href="grammar.html" class="module-card__link">Open <span aria-hidden="true">→</span></a>
+                    </div>
+
+                    <div class="module-progress-summary">
+                        <div>
+                            <strong id="grammar-completed">—</strong>
+                            <span>of <span id="grammar-total-topics">—</span> topics completed</span>
+                        </div>
+                        <strong class="module-progress-percent" id="grammar-percent">—</strong>
+                    </div>
+                    <div class="progress-bar" role="progressbar" aria-label="Grammar topic completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="grammar-progress-track">
+                        <span id="grammar-progress-fill"></span>
+                    </div>
+
+                    <div class="mini-stat-grid">
+                        <div><strong id="grammar-sessions">—</strong><span>Practice sessions</span></div>
+                        <div><strong id="grammar-accuracy">—</strong><span>Answer accuracy</span></div>
+                        <div><strong id="grammar-review-count">—</strong><span>Questions to review</span></div>
+                    </div>
+
+                    <div class="module-detail-block">
+                        <h4>Topic results</h4>
+                        <div class="topic-progress-list" id="grammar-topic-list">
+                            <p class="empty-inline">Loading your grammar topics…</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="module-card module-card--game">
+                    <div class="module-card__header">
+                        <div class="module-card__title-wrap">
+                            <span class="module-card__icon" aria-hidden="true">⚡</span>
+                            <div>
+                                <h3>Word Rush</h3>
+                                <p>Train your vocabulary reflexes.</p>
+                            </div>
+                        </div>
+                        <a href="game.html" class="module-card__link">Play <span aria-hidden="true">→</span></a>
+                    </div>
+
+                    <div class="game-highlight">
+                        <span>PERSONAL BEST</span>
+                        <strong id="game-best-score">—</strong>
+                        <small>points</small>
+                    </div>
+
+                    <div class="mini-stat-grid mini-stat-grid--three">
+                        <div><strong id="game-played">—</strong><span>Games played</span></div>
+                        <div><strong id="game-best-combo">—</strong><span>Best combo</span></div>
+                        <div><strong id="game-accuracy">—</strong><span>Answer accuracy</span></div>
+                    </div>
+
+                    <div class="game-total-score">
+                        <span>Total points earned</span>
+                        <strong id="game-total-score">—</strong>
+                    </div>
+                    <p class="module-last-activity" id="game-last-played">No Word Rush games recorded yet.</p>
+                </article>
+            </section>
+
+            <section class="recent-activity-card">
+                <div class="recent-activity-card__heading">
+                    <div>
+                        <span class="progress-eyebrow">KEEP MOVING FORWARD</span>
+                        <h2>Recent activity</h2>
+                    </div>
+                    <span class="recent-activity-card__caption">Latest saved activity on this browser</span>
+                </div>
+                <div class="activity-list" id="recent-activity-list">
+                    <div class="activity-empty">
+                        <span aria-hidden="true">🌱</span>
+                        <p>Your learning activity will appear here once you start studying.</p>
+                    </div>
+                </div>
+            </section>
+
+            <p class="progress-status" id="progress-status" role="status" aria-live="polite">Loading your progress…</p>
+        </div>
+    </main>
+
+    <footer class="site-footer progress-footer">
+        <div class="container footer-content">
+            <a href="../index.html#home" class="logo footer-logo">
+                <img src="../assets/logo.png" alt="" class="logo-mark">
+                <span>English<span class="logo-highlight">Lab</span></span>
+            </a>
+            <p>Learn today. Improve tomorrow.</p>
+            <p class="copyright">&copy; 2026 English Lab. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

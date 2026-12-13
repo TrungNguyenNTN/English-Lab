@@ -1,0 +1,13 @@
+ENGLISH LAB - GRAMMAR MODULE CHANGELOG
+
+V2
+- Added per-topic review of incorrect answers.
+- Added randomized question and answer-choice order, with an opt-out checkbox.
+- Added immediate persistence of answer statistics and mistakes.
+- Added progress indicators for attempts, best score, review queue size and total answers.
+- Preserved existing V1 completed-topic and quiz-result data using a backward-compatible storage migration.
+- Kept the original two lessons and grammar JSON content unchanged.
+
+V1
+- Initial Grammar module with Present Perfect and Gerunds & To-infinitives.
+- Lesson summaries, examples, short quizzes, immediate feedback and basic local progress storage.

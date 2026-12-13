@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Study English vocabulary with pronunciation, custom topics, interactive word cards and saved learning progress.">
+
+    <title>Vocabulary | English Lab</title>
+
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/vocabulary.css">
+
+    <script src="../js/app.js" defer></script>
+    <script src="../js/vocabulary.js" defer></script>
+</head>
+<body>
+    <!-- Shared site navigation -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../index.html#home" class="logo">
+                <img src="../assets/logo.png" alt="" class="logo-mark">
+                <span>English<span class="logo-highlight">Lab</span></span>
+            </a>
+
+            <nav class="navigation" aria-label="Main navigation">
+                <a href="../index.html#home">Home</a>
+                <a href="../index.html#learning-paths" aria-current="page">Learning Paths</a>
+                <a href="../index.html#about">About</a>
+            </nav>
+
+            <button
+                class="theme-toggle"
+                id="theme-toggle"
+                type="button"
+                aria-label="Switch to dark mode"
+                aria-pressed="false"
+                title="Toggle dark mode"
+            >
+                <span aria-hidden="true">☾</span>
+            </button>
+
+            <a href="#vocabulary-list" class="btn btn-small">Start Learning</a>
+        </div>
+    </header>
+
+    <main class="vocab-page">
+        <section class="vocab-hero">
+            <div class="vocab-container vocab-hero__layout">
+                <div class="vocab-hero__copy">
+                    <span class="vocab-eyebrow">ENGLISH LAB · VOCABULARY</span>
+                    <h1>Build your vocabulary,<br><span>one word at a time.</span></h1>
+                    <p>Explore useful words and expressions, listen to their pronunciation, create your own topics and keep track of what you have learned.</p>
+                    <a class="vocab-primary-link" href="#vocabulary-list">Explore vocabulary <span aria-hidden="true">→</span></a>
+                </div>
+
+                <aside class="vocab-progress-card" aria-label="Your vocabulary progress">
+                    <div class="vocab-progress-card__top">
+                        <span class="vocab-progress-card__icon" aria-hidden="true">✦</span>
+                        <span class="vocab-progress-card__label">YOUR PROGRESS</span>
+                    </div>
+                    <div class="vocab-progress-card__numbers">
+                        <strong id="learned-count">0</strong>
+                        <span>of <span id="total-count">0</span> learned</span>
+                    </div>
+                    <div
+                        class="vocab-progress-track"
+                        id="progress-track"
+                        role="progressbar"
+                        aria-label="Vocabulary learning progress"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="0"
+                    >
+                        <span id="progress-fill"></span>
+                    </div>
+                    <p id="progress-message">Every new word is a step forward.</p>
+                </aside>
+            </div>
+        </section>
+
+        <section class="vocab-workspace" id="vocabulary-list">
+            <div class="vocab-container">
+                <div class="vocab-section-heading">
+                    <div>
+                        <span class="vocab-eyebrow">STUDY COLLECTION</span>
+                        <h2>Technology &amp; everyday English</h2>
+                        <p>Create personal topics and add vocabulary you want to study.</p>
+                    </div>
+                    <div class="vocab-section-heading__actions">
+                        <button class="vocab-action-button" id="add-topic-button" type="button">
+                            <span aria-hidden="true">＋</span> New topic
+                        </button>
+                        <button class="vocab-action-button vocab-action-button--accent" id="add-word-button" type="button">
+                            <span aria-hidden="true">＋</span> Add word
+                        </button>
+                    </div>
+                </div>
+
+                <div class="vocab-toolbar">
+                    <label class="vocab-search" for="vocab-search">
+                        <span aria-hidden="true">⌕</span>
+                        <input
+                            id="vocab-search"
+                            type="search"
+                            placeholder="Search words, meanings or pronunciation..."
+                            autocomplete="off"
+                        >
+                        <button id="clear-search" type="button" aria-label="Clear search" hidden>×</button>
+                    </label>
+
+                    <div class="vocab-toolbar__actions">
+                        <label class="vocab-accent-control" for="pronunciation-accent">
+                            <span>Accent</span>
+                            <select id="pronunciation-accent" aria-label="Pronunciation accent">
+                                <option value="en-US">US English</option>
+                                <option value="en-GB">UK English</option>
+                            </select>
+                        </label>
+                        <button class="vocab-action-button" id="review-toggle" type="button" aria-pressed="false">
+                            <span aria-hidden="true">↻</span> Review unlearned
+                        </button>
+                        <button class="vocab-action-button vocab-action-button--accent" id="random-word" type="button">
+                            <span aria-hidden="true">✦</span> Random word
+                        </button>
+                    </div>
+                </div>
+
+                <div class="vocab-category-row">
+                    <div class="vocab-category-filters" id="category-filters" aria-label="Filter vocabulary by category">
+                        <!-- Category buttons are generated from vocabulary data. -->
+                    </div>
+                    <p class="vocab-results-count" id="results-count" role="status" aria-live="polite">Loading vocabulary...</p>
+                </div>
+
+                <section class="vocab-study-panel" aria-labelledby="study-panel-title">
+                    <div class="vocab-study-panel__copy">
+                        <span class="vocab-eyebrow">SPACED REVIEW</span>
+                        <h3 id="study-panel-title">A little practice goes a long way.</h3>
+                        <p><strong id="study-due-count">0</strong> <span id="study-due-description">words are ready for review in this topic.</span></p>
+                    </div>
+                    <div class="vocab-study-panel__controls">
+                        <label class="vocab-form-field vocab-study-mode" for="study-mode">
+                            <span>Study mode</span>
+                            <select id="study-mode">
+                                <option value="flashcards">Flashcards · English → Vietnamese</option>
+                                <option value="reverse">Reverse recall · Vietnamese → English</option>
+                                <option value="quiz">Multiple choice</option>
+                                <option value="listening">Listening quiz</option>
+                            </select>
+                        </label>
+                        <div class="vocab-study-panel__buttons">
+                            <button class="vocab-action-button vocab-action-button--accent" id="start-due-study" type="button">
+                                Review due words <span id="due-button-count">(0)</span>
+                            </button>
+                            <button class="vocab-action-button" id="start-all-study" type="button">Practice all words</button>
+                        </div>
+                    </div>
+                </section>
+
+                <p class="vocab-live-status" id="vocab-live-status" role="status" aria-live="polite"></p>
+
+                <div class="vocab-grid" id="vocab-grid" aria-live="polite">
+                    <div class="vocab-loading">Loading your vocabulary collection...</div>
+                </div>
+
+                <div class="vocab-empty-state" id="empty-state" hidden>
+                    <span aria-hidden="true">⌕</span>
+                    <h3>No matching words</h3>
+                    <p>Try another search term or choose a different category.</p>
+                    <button class="vocab-action-button" id="reset-filters" type="button">Reset filters</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add topic dialog -->
+    <dialog class="vocab-dialog" id="topic-dialog" aria-labelledby="topic-dialog-title">
+        <form id="topic-form" class="vocab-dialog__form">
+            <div class="vocab-dialog__heading">
+                <div>
+                    <span class="vocab-eyebrow">PERSONAL COLLECTION</span>
+                    <h2 id="topic-dialog-title">Create a topic</h2>
+                    <p>Group related words into your own study topic.</p>
+                </div>
+                <button class="vocab-dialog__close" type="button" data-close-dialog="topic-dialog" aria-label="Close dialog">×</button>
+            </div>
+
+            <label class="vocab-form-field" for="topic-name">
+                <span>Topic name</span>
+                <input id="topic-name" name="topicName" type="text" maxlength="50" placeholder="e.g. Travel, Food, Programming" required>
+            </label>
+
+            <p class="vocab-form-error" id="topic-form-error" role="alert"></p>
+
+            <div class="vocab-dialog__actions">
+                <button class="vocab-action-button" type="button" data-close-dialog="topic-dialog">Cancel</button>
+                <button class="vocab-action-button vocab-action-button--accent" type="submit">Create topic</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Add / edit word dialog -->
+    <dialog class="vocab-dialog" id="word-dialog" aria-labelledby="word-dialog-title">
+        <form id="word-form" class="vocab-dialog__form">
+            <div class="vocab-dialog__heading">
+                <div>
+                    <span class="vocab-eyebrow">PERSONAL VOCABULARY</span>
+                    <h2 id="word-dialog-title">Add a new word</h2>
+                    <p>Save a word or phrase to one of your topics.</p>
+                </div>
+                <button class="vocab-dialog__close" type="button" data-close-dialog="word-dialog" aria-label="Close dialog">×</button>
+            </div>
+
+            <input id="word-id" name="wordId" type="hidden">
+
+            <label class="vocab-form-field" for="word-term">
+                <span>Word or phrase</span>
+                <input id="word-term" name="term" type="text" maxlength="100" placeholder="e.g. sustainable energy" required>
+            </label>
+
+            <div class="vocab-form-grid">
+                <label class="vocab-form-field" for="word-type">
+                    <span>Part of speech</span>
+                    <select id="word-type" name="type" required>
+                        <option value="noun">Noun</option>
+                        <option value="verb">Verb</option>
+                        <option value="adjective">Adjective</option>
+                        <option value="adverb">Adverb</option>
+                        <option value="expression">Expression</option>
+                        <option value="phrase">Phrase</option>
+                        <option value="other">Other</option>
+                    </select>
+                </label>
+
+                <label class="vocab-form-field" for="word-category">
+                    <span>Topic</span>
+                    <select id="word-category" name="category" required></select>
+                </label>
+            </div>
+
+            <label class="vocab-form-field" for="word-meaning">
+                <span>Meaning in Vietnamese</span>
+                <textarea id="word-meaning" name="meaning" rows="3" maxlength="300" placeholder="Enter the Vietnamese meaning..." required></textarea>
+            </label>
+
+            <label class="vocab-form-field" for="word-pronunciation">
+                <span>Pronunciation guide <small>Optional · IPA</small></span>
+                <input id="word-pronunciation" name="pronunciation" type="text" maxlength="100" placeholder="e.g. /ˌsʌstəˈneɪbəl/">
+                <small class="vocab-form-help">The speaker button uses your browser's English voice. You can add an IPA guide here for reference.</small>
+            </label>
+
+            <p class="vocab-form-error" id="word-form-error" role="alert"></p>
+
+            <div class="vocab-dialog__actions">
+                <button class="vocab-action-button" type="button" data-close-dialog="word-dialog">Cancel</button>
+                <button class="vocab-action-button vocab-action-button--accent" id="save-word-button" type="submit">Save word</button>
+            </div>
+        </form>
+    </dialog>
+
+
+    <!-- Guided study session: flashcards, reverse recall and quizzes -->
+    <dialog class="vocab-dialog vocab-study-dialog" id="study-dialog" aria-labelledby="study-session-title">
+        <div class="study-session">
+            <div class="study-session__header">
+                <div>
+                    <span class="vocab-eyebrow">ENGLISH LAB · STUDY SESSION</span>
+                    <h2 id="study-session-title">Let's review</h2>
+                    <p id="study-session-subtitle">Take your time and focus on remembering.</p>
+                </div>
+                <button class="vocab-dialog__close" type="button" data-close-dialog="study-dialog" aria-label="Close study session">×</button>
+            </div>
+
+            <div class="study-session__progress-row">
+                <span id="study-session-count">1 / 1</span>
+                <span id="study-session-mode-label">Flashcards</span>
+            </div>
+            <div class="study-session__progress" role="progressbar" aria-label="Study session progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="study-session-progress">
+                <span id="study-session-progress-fill"></span>
+            </div>
+
+            <section class="study-question" id="study-question-panel">
+                <span class="study-question__label" id="study-prompt-label">ENGLISH WORD</span>
+                <h3 class="study-question__prompt" id="study-prompt"></h3>
+                <p class="study-question__meta" id="study-prompt-meta"></p>
+
+                <button class="vocab-action-button study-listen-button" id="study-listen-button" type="button" hidden>
+                    <span aria-hidden="true">🔊</span> Listen again
+                </button>
+
+                <div class="study-options" id="study-options" hidden></div>
+
+                <div class="study-answer" id="study-answer-panel" hidden>
+                    <span class="study-answer__label" id="study-answer-label">ANSWER</span>
+                    <p id="study-answer-text"></p>
+                </div>
+
+                <button class="vocab-action-button vocab-action-button--accent study-reveal-button" id="study-reveal-button" type="button">
+                    Reveal answer
+                </button>
+
+                <div class="study-rating" id="study-rating-panel" hidden>
+                    <p>How well did you remember?</p>
+                    <div class="study-rating__buttons">
+                        <button class="study-rating__button study-rating__button--again" type="button" data-rating="again">Again</button>
+                        <button class="study-rating__button study-rating__button--hard" type="button" data-rating="hard">Hard</button>
+                        <button class="study-rating__button study-rating__button--good" type="button" data-rating="good">Good</button>
+                        <button class="study-rating__button study-rating__button--easy" type="button" data-rating="easy">Easy</button>
+                    </div>
+                    <small>Again schedules a short retry. The other choices increase the review interval.</small>
+                </div>
+            </section>
+
+            <section class="study-complete" id="study-complete" hidden>
+                <div class="study-complete__icon" aria-hidden="true">✓</div>
+                <h3>Session complete!</h3>
+                <p id="study-complete-summary"></p>
+                <button class="vocab-action-button vocab-action-button--accent" type="button" data-close-dialog="study-dialog">Back to vocabulary</button>
+            </section>
+        </div>
+    </dialog>
+
+    <footer class="site-footer vocab-footer">
+        <div class="container footer-content">
+            <a href="../index.html#home" class="logo footer-logo">
+                <img src="../assets/logo.png" alt="" class="logo-mark">
+                <span>English<span class="logo-highlight">Lab</span></span>
+            </a>
+            <p>Learn today. Improve tomorrow.</p>
+            <p class="copyright">&copy; 2026 English Lab. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Study English grammar with clear lessons, examples and interactive practice on English Lab.">
+    <meta name="theme-color" content="#4F46E5">
+    <title>Grammar | English Lab</title>
+
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/grammar.css">
+
+    <script src="../js/app.js" defer></script>
+    <script src="../js/grammar.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="../index.html#home" class="logo">
+                <img src="../assets/logo.png" alt="" class="logo-mark">
+                <span>English<span class="logo-highlight">Lab</span></span>
+            </a>
+
+            <nav class="navigation" aria-label="Main navigation">
+                <a href="../index.html#home">Home</a>
+                <a href="../index.html#learning-paths" aria-current="page">Learning Paths</a>
+                <a href="../index.html#about">About</a>
+            </nav>
+
+            <button
+                class="theme-toggle"
+                id="theme-toggle"
+                type="button"
+                aria-label="Switch to dark mode"
+                aria-pressed="false"
+                title="Toggle dark mode"
+            >
+                <span aria-hidden="true">☾</span>
+            </button>
+
+            <a href="#grammar-topics" class="btn btn-small">Study Grammar</a>
+        </div>
+    </header>
+
+    <main class="grammar-page">
+        <section class="grammar-hero">
+            <div class="grammar-container grammar-hero__layout">
+                <div class="grammar-hero__copy">
+                    <span class="grammar-eyebrow">ENGLISH LAB · GRAMMAR</span>
+                    <h1>Understand the rules.<br><span>Use English with confidence.</span></h1>
+                    <p>Learn each grammar point step by step, review clear patterns and check your understanding with short practice sets.</p>
+                    <a class="grammar-primary-link" href="#grammar-topics">Explore lessons <span aria-hidden="true">→</span></a>
+                </div>
+
+                <aside class="grammar-progress-card" aria-label="Grammar learning progress">
+                    <div class="grammar-progress-card__top">
+                        <span class="grammar-progress-card__icon" aria-hidden="true">✦</span>
+                        <span class="grammar-progress-card__label">YOUR GRAMMAR PROGRESS</span>
+                    </div>
+                    <div class="grammar-progress-card__numbers">
+                        <strong id="grammar-completed-count">0</strong>
+                        <span>of <span id="grammar-total-count">2</span> lessons completed</span>
+                    </div>
+                    <div class="grammar-progress-track" id="grammar-progress-track" role="progressbar" aria-label="Grammar lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <span id="grammar-progress-fill"></span>
+                    </div>
+                    <p id="grammar-progress-message">Small steps make grammar easier.</p>
+                    <div class="grammar-progress-card__meta">
+                        <span><strong id="grammar-quiz-count">0</strong> practice attempts</span>
+                        <span><strong id="grammar-best-score">—</strong> best score</span>
+                        <span><strong id="grammar-review-count">0</strong> questions to review</span>
+                        <span><strong id="grammar-question-count">0</strong> answers recorded</span>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="grammar-workspace" id="grammar-topics">
+            <div class="grammar-container">
+                <div class="grammar-section-heading">
+                    <div>
+                        <span class="grammar-eyebrow">YOUR STUDY COLLECTION</span>
+                        <h2>Grammar lessons</h2>
+                        <p>Start with the two grammar points in your study notes.</p>
+                    </div>
+                    <span class="grammar-source-tag">2 core topics</span>
+                </div>
+
+                <div class="grammar-layout">
+                    <aside class="grammar-topic-panel" aria-label="Grammar topics">
+                        <div class="grammar-topic-panel__heading">
+                            <span>TOPICS</span>
+                            <span class="grammar-topic-count" id="grammar-topic-count">02</span>
+                        </div>
+                        <div class="grammar-topic-list" id="grammar-topic-list">
+                            <p class="grammar-loading">Loading lessons...</p>
+                        </div>
+                        <div class="grammar-topic-note">
+                            <span aria-hidden="true">ⓘ</span>
+                            <p>Each lesson includes a rule summary and a short practice set.</p>
+                        </div>
+                    </aside>
+
+                    <div class="grammar-main-column">
+                        <article class="grammar-lesson-card" aria-live="polite">
+                            <div id="grammar-lesson-content">
+                                <p class="grammar-loading">Loading grammar content...</p>
+                            </div>
+                        </article>
+
+                        <section class="grammar-practice-card" aria-labelledby="practice-title">
+                            <div class="grammar-practice-card__intro">
+                                <span class="grammar-eyebrow">CHECK YOUR UNDERSTANDING</span>
+                                <h2 id="practice-title">Quick practice</h2>
+                                <p id="practice-description">Answer a few questions about the selected lesson.</p>
+                            </div>
+
+                            <div class="grammar-quiz-area" id="grammar-quiz-area">
+                                <div class="grammar-quiz-start">
+                                    <div class="grammar-quiz-start__icon" aria-hidden="true">✎</div>
+                                    <div>
+                                        <h3>Ready to practise?</h3>
+                                        <p>There is no time limit. Read each question and choose one answer.</p>
+                                    </div>
+                                    <button class="grammar-button grammar-button--primary" id="start-grammar-quiz" type="button">Start practice <span aria-hidden="true">→</span></button>
+                                </div>
+                            </div>
+                            <p class="grammar-live-status" id="grammar-live-status" role="status" aria-live="polite"></p>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer grammar-footer">
+        <div class="container footer-content">
+            <a href="../index.html#home" class="logo footer-logo">
+                <img src="../assets/logo.png" alt="" class="logo-mark">
+                <span>English<span class="logo-highlight">Lab</span></span>
+            </a>
+            <p>Learn today. Improve tomorrow.</p>
+            <p class="copyright">&copy; 2026 English Lab. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

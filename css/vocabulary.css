@@ -1,0 +1,1638 @@
+/* ========================================
+   ENGLISH LAB - VOCABULARY PAGE
+======================================== */
+
+.vocab-page {
+    --vocab-surface: #ffffff;
+    --vocab-surface-soft: #f6f7ff;
+    --vocab-text: #17203b;
+    --vocab-muted: #6b7690;
+    --vocab-border: #e7e9f5;
+    --vocab-primary: #4f46e5;
+    --vocab-primary-soft: #eef0ff;
+    min-height: 70vh;
+    color: var(--vocab-text);
+    background: #f8f9ff;
+}
+
+.vocab-container {
+    width: min(1120px, calc(100% - 40px));
+    margin-inline: auto;
+}
+
+.vocab-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 76px 0 64px;
+    background:
+        radial-gradient(circle at 82% 25%, rgba(129, 140, 248, 0.2), transparent 28%),
+        radial-gradient(circle at 8% 90%, rgba(196, 181, 253, 0.16), transparent 28%),
+        linear-gradient(135deg, #fafaff, #f0f2ff);
+}
+
+.vocab-hero__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+    align-items: center;
+    gap: 64px;
+}
+
+.vocab-eyebrow {
+    display: inline-block;
+    padding: 7px 12px;
+    color: #4f46e5;
+    background: #e9eaff;
+    border: 1px solid #dfe1ff;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.vocab-hero h1 {
+    margin: 20px 0 16px;
+    color: #17203b;
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+}
+
+.vocab-hero h1 span {
+    color: #4f46e5;
+}
+
+.vocab-hero__copy > p {
+    max-width: 650px;
+    color: #68738c;
+    font-size: 16px;
+    line-height: 1.85;
+}
+
+.vocab-primary-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+    padding: 12px 18px;
+    color: #ffffff;
+    background: #4f46e5;
+    border-radius: 12px;
+    box-shadow: 0 7px 18px rgba(79, 70, 229, 0.18);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vocab-primary-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 11px 24px rgba(79, 70, 229, 0.24);
+}
+
+.vocab-progress-card {
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 22px;
+    box-shadow: 0 18px 45px rgba(79, 70, 229, 0.1);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.vocab-progress-card__top,
+.vocab-progress-card__numbers {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.vocab-progress-card__icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    color: #4f46e5;
+    background: #eef0ff;
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+.vocab-progress-card__label {
+    color: #7a849b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
+}
+
+.vocab-progress-card__numbers {
+    justify-content: flex-start;
+    gap: 9px;
+    margin: 22px 0 14px;
+}
+
+.vocab-progress-card__numbers strong {
+    color: #4f46e5;
+    font-size: 40px;
+    line-height: 1;
+}
+
+.vocab-progress-card__numbers > span {
+    color: #68738c;
+    font-size: 13px;
+}
+
+.vocab-progress-track {
+    height: 9px;
+    overflow: hidden;
+    background: #e9eafd;
+    border-radius: 99px;
+}
+
+.vocab-progress-track span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #4f46e5, #8b83ff);
+    border-radius: inherit;
+    transition: width 0.35s ease;
+}
+
+.vocab-progress-card > p {
+    margin: 12px 0 0;
+    color: #7a849b;
+    font-size: 12px;
+}
+
+.vocab-workspace {
+    padding: 76px 0 100px;
+    background: #ffffff;
+}
+
+.vocab-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.vocab-section-heading h2 {
+    margin: 12px 0 5px;
+    color: #17203b;
+    font-size: clamp(26px, 3vw, 34px);
+    letter-spacing: -1px;
+}
+
+.vocab-section-heading p {
+    margin: 0;
+    color: #748096;
+    font-size: 14px;
+}
+
+.vocab-source-note {
+    padding: 7px 11px;
+    color: #6b7690;
+    background: #f6f7ff;
+    border: 1px solid #eceeff;
+    border-radius: 999px;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.vocab-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.vocab-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: min(440px, 100%);
+    min-height: 48px;
+    padding: 0 14px;
+    color: #8a93a8;
+    background: #f8f9ff;
+    border: 1px solid #e7e9f5;
+    border-radius: 13px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vocab-search:focus-within {
+    border-color: #a5b4fc;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.09);
+}
+
+.vocab-search > span {
+    font-size: 24px;
+    line-height: 1;
+}
+
+.vocab-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 0;
+    color: #17203b;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    font: inherit;
+    font-size: 13px;
+}
+
+.vocab-search input::placeholder {
+    color: #929bb0;
+}
+
+.vocab-search button {
+    width: 25px;
+    height: 25px;
+    color: #68738c;
+    background: #e9eafd;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.vocab-toolbar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+}
+
+.vocab-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 9px 13px;
+    color: #505b74;
+    background: #ffffff;
+    border: 1px solid #e4e7f2;
+    border-radius: 11px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.vocab-action-button:hover {
+    transform: translateY(-1px);
+    color: #4f46e5;
+    border-color: #c7d2fe;
+}
+
+.vocab-action-button.is-active,
+.vocab-action-button--accent {
+    color: #4f46e5;
+    background: #eef0ff;
+    border-color: #e0e3ff;
+}
+
+.vocab-category-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.vocab-category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.vocab-category-button {
+    min-height: 36px;
+    padding: 7px 13px;
+    color: #68738c;
+    background: #ffffff;
+    border: 1px solid #e7e9f5;
+    border-radius: 999px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.vocab-category-button:hover {
+    color: #4f46e5;
+    border-color: #c7d2fe;
+}
+
+.vocab-category-button.is-active {
+    color: #ffffff;
+    background: #4f46e5;
+    border-color: #4f46e5;
+}
+
+.vocab-results-count {
+    flex-shrink: 0;
+    margin: 0;
+    color: #8a93a8;
+    font-size: 11px;
+}
+
+.vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.vocab-card {
+    min-width: 0;
+    padding: 10px;
+    background: #ffffff;
+    border: 1px solid #e8eaf5;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(31, 41, 75, 0.035);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.vocab-card:hover {
+    transform: translateY(-3px);
+    border-color: #cbd0ff;
+    box-shadow: 0 12px 28px rgba(79, 70, 229, 0.09);
+}
+
+.vocab-card.is-learned {
+    border-color: #b9e7d1;
+}
+
+.vocab-card.is-highlighted {
+    border-color: #818cf8;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15), 0 14px 28px rgba(79, 70, 229, 0.12);
+}
+
+.vocab-card__flip {
+    display: block;
+    width: 100%;
+    min-height: 178px;
+    padding: 0;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: left;
+    perspective: 1000px;
+}
+
+.vocab-card__inner {
+    position: relative;
+    display: block;
+    min-height: 178px;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.vocab-card.is-flipped .vocab-card__inner {
+    transform: rotateY(180deg);
+}
+
+.vocab-card__face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 17px;
+    overflow-wrap: anywhere;
+    border-radius: 12px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.vocab-card__front {
+    justify-content: space-between;
+    background: linear-gradient(145deg, #f5f6ff, #eef0ff);
+}
+
+.vocab-card__back {
+    justify-content: space-between;
+    transform: rotateY(180deg);
+    background: linear-gradient(145deg, #eefbf5, #e5f7ef);
+}
+
+.vocab-card__topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.vocab-type,
+.vocab-card__back-label {
+    color: #6259cd;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.vocab-card__number {
+    color: #a0a6bf;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.vocab-card__term {
+    display: block;
+    margin: 14px 0;
+    color: #20294a;
+    font-size: clamp(18px, 2vw, 23px);
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.5px;
+}
+
+.vocab-card__meaning {
+    display: block;
+    margin: 14px 0;
+    color: #176044;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.vocab-card__hint {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: #8b94ad;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.vocab-card__back .vocab-card__hint {
+    color: #5d947d;
+}
+
+.vocab-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 5px 3px;
+}
+
+.vocab-card__category {
+    overflow: hidden;
+    color: #8a93a8;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vocab-learned-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 9px;
+    color: #68738c;
+    background: #f7f8fc;
+    border: 1px solid #e9eaf2;
+    border-radius: 999px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+}
+
+.vocab-learned-button:hover {
+    color: #287a58;
+    background: #effbf5;
+    border-color: #b9e7d1;
+}
+
+.vocab-card.is-learned .vocab-learned-button {
+    color: #24764f;
+    background: #eaf8f0;
+    border-color: #ccebd9;
+}
+
+.vocab-empty-state,
+.vocab-loading,
+.vocab-error {
+    grid-column: 1 / -1;
+    padding: 55px 20px;
+    color: #748096;
+    background: #fafbff;
+    border: 1px dashed #dfe3f2;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.vocab-empty-state > span {
+    color: #818cf8;
+    font-size: 34px;
+}
+
+.vocab-empty-state h3,
+.vocab-error h3 {
+    margin: 8px 0;
+    color: #293451;
+}
+
+.vocab-empty-state p,
+.vocab-error p {
+    margin: 0 0 16px;
+    font-size: 13px;
+}
+
+.vocab-error code {
+    color: #4f46e5;
+}
+
+.vocab-footer {
+    margin-top: 0;
+}
+
+@media (max-width: 900px) {
+    .vocab-hero__layout {
+        grid-template-columns: 1fr 300px;
+        gap: 30px;
+    }
+
+    .vocab-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .vocab-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .vocab-search {
+        width: 100%;
+    }
+}
+
+@media (max-width: 650px) {
+    .vocab-hero {
+        padding: 52px 0 44px;
+    }
+
+    .vocab-hero__layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .vocab-hero h1 {
+        font-size: 39px;
+        letter-spacing: -1.5px;
+    }
+
+    .vocab-progress-card {
+        padding: 20px;
+    }
+
+    .vocab-workspace {
+        padding: 55px 0 70px;
+    }
+
+    .vocab-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .vocab-toolbar__actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .vocab-category-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vocab-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .vocab-card__flip,
+    .vocab-card__inner {
+        min-height: 165px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vocab-page *,
+    .vocab-page *::before,
+    .vocab-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+/* Dark theme: follows the site's shared data-theme attribute. */
+html[data-theme="dark"] .vocab-page {
+    --vocab-surface: #171d34;
+    --vocab-surface-soft: #202747;
+    --vocab-text: #eef2ff;
+    --vocab-muted: #a5aec7;
+    --vocab-border: #303956;
+    --vocab-primary: #818cf8;
+    --vocab-primary-soft: #292f57;
+    color: var(--vocab-text);
+    background: #0d1224;
+}
+
+html[data-theme="dark"] .vocab-hero {
+    background:
+        radial-gradient(circle at 82% 25%, rgba(99, 102, 241, 0.2), transparent 30%),
+        radial-gradient(circle at 8% 90%, rgba(139, 92, 246, 0.12), transparent 28%),
+        #11172e;
+}
+
+html[data-theme="dark"] .vocab-hero h1,
+html[data-theme="dark"] .vocab-section-heading h2,
+html[data-theme="dark"] .vocab-empty-state h3,
+html[data-theme="dark"] .vocab-error h3 {
+    color: #eef2ff;
+}
+
+html[data-theme="dark"] .vocab-hero h1 span,
+html[data-theme="dark"] .vocab-progress-card__numbers strong {
+    color: #a5b4fc;
+}
+
+html[data-theme="dark"] .vocab-hero__copy > p,
+html[data-theme="dark"] .vocab-section-heading p,
+html[data-theme="dark"] .vocab-progress-card__numbers > span,
+html[data-theme="dark"] .vocab-progress-card > p {
+    color: #a5aec7;
+}
+
+html[data-theme="dark"] .vocab-eyebrow {
+    color: #c7d2fe;
+    background: #252b50;
+    border-color: #383e70;
+}
+
+html[data-theme="dark"] .vocab-progress-card {
+    background: rgba(25, 31, 56, 0.85);
+    border-color: #343c5d;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="dark"] .vocab-progress-card__icon {
+    color: #c7d2fe;
+    background: #292f57;
+}
+
+html[data-theme="dark"] .vocab-progress-track {
+    background: #303858;
+}
+
+html[data-theme="dark"] .vocab-workspace {
+    background: #0d1224;
+}
+
+html[data-theme="dark"] .vocab-source-note,
+html[data-theme="dark"] .vocab-category-button,
+html[data-theme="dark"] .vocab-action-button,
+html[data-theme="dark"] .vocab-search {
+    color: #b8c1d9;
+    background: #171d34;
+    border-color: #303956;
+}
+
+html[data-theme="dark"] .vocab-search input {
+    color: #eef2ff;
+}
+
+html[data-theme="dark"] .vocab-search input::placeholder,
+html[data-theme="dark"] .vocab-results-count,
+html[data-theme="dark"] .vocab-card__category {
+    color: #8f9ab6;
+}
+
+html[data-theme="dark"] .vocab-category-button.is-active,
+html[data-theme="dark"] .vocab-action-button--accent,
+html[data-theme="dark"] .vocab-action-button.is-active {
+    color: #ffffff;
+    background: #4f46e5;
+    border-color: #6366f1;
+}
+
+html[data-theme="dark"] .vocab-card {
+    background: #171d34;
+    border-color: #303956;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+}
+
+html[data-theme="dark"] .vocab-card__front {
+    background: linear-gradient(145deg, #252b50, #202747);
+}
+
+html[data-theme="dark"] .vocab-card__back {
+    background: linear-gradient(145deg, #173a39, #18352f);
+}
+
+html[data-theme="dark"] .vocab-card__term {
+    color: #eef2ff;
+}
+
+html[data-theme="dark"] .vocab-card__meaning {
+    color: #a7e3c6;
+}
+
+html[data-theme="dark"] .vocab-type,
+html[data-theme="dark"] .vocab-card__back-label {
+    color: #c7d2fe;
+}
+
+html[data-theme="dark"] .vocab-card__hint,
+html[data-theme="dark"] .vocab-card__number {
+    color: #a0abc6;
+}
+
+html[data-theme="dark"] .vocab-learned-button {
+    color: #b8c1d9;
+    background: #202747;
+    border-color: #394363;
+}
+
+html[data-theme="dark"] .vocab-card.is-learned .vocab-learned-button {
+    color: #a7e3c6;
+    background: #173a39;
+    border-color: #28634d;
+}
+
+html[data-theme="dark"] .vocab-empty-state,
+html[data-theme="dark"] .vocab-loading,
+html[data-theme="dark"] .vocab-error {
+    color: #a5aec7;
+    background: #171d34;
+    border-color: #303956;
+}
+
+html[data-theme="dark"] .vocab-error code {
+    color: #a5b4fc;
+}
+
+/* ========================================
+   PRONUNCIATION + PERSONAL VOCABULARY TOOLS
+======================================== */
+
+.vocab-section-heading__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+}
+
+.vocab-accent-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 5px 10px;
+    color: #68738c;
+    background: #f8f9ff;
+    border: 1px solid #e7e9f5;
+    border-radius: 11px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.vocab-accent-control select {
+    max-width: 112px;
+    padding: 4px 2px;
+    color: #303b59;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.vocab-live-status {
+    min-height: 18px;
+    margin: -8px 0 12px;
+    color: #68738c;
+    font-size: 11px;
+}
+
+.vocab-category-button.is-custom {
+    border-style: dashed;
+}
+
+.vocab-card__pronunciation {
+    display: block;
+    margin-top: -5px;
+    color: #6259cd;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15px;
+}
+
+.vocab-card__pronunciation--hint {
+    color: #929bb0;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.vocab-card__controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.vocab-speak-button {
+    display: inline-grid;
+    width: 31px;
+    height: 31px;
+    flex-shrink: 0;
+    place-items: center;
+    color: #4f46e5;
+    background: #eef0ff;
+    border: 1px solid #e0e3ff;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vocab-speak-button:hover {
+    transform: translateY(-1px) scale(1.05);
+    background: #e0e5ff;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.14);
+}
+
+.vocab-card__manage {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 2px 5px 5px;
+}
+
+.vocab-card__text-action {
+    padding: 3px 0;
+    color: #6259cd;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.vocab-card__text-action:hover {
+    text-decoration: underline;
+}
+
+.vocab-card__text-action--danger {
+    color: #c2415d;
+}
+
+/* Native dialogs keep the management UI lightweight and keyboard accessible. */
+.vocab-dialog {
+    width: min(520px, calc(100% - 28px));
+    max-width: 520px;
+    max-height: min(88vh, 760px);
+    padding: 0;
+    overflow: auto;
+    color: #17203b;
+    background: #ffffff;
+    border: 1px solid #e7e9f5;
+    border-radius: 22px;
+    box-shadow: 0 24px 80px rgba(20, 28, 60, 0.24);
+}
+
+.vocab-dialog::backdrop {
+    background: rgba(18, 24, 48, 0.46);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.vocab-dialog__form {
+    display: grid;
+    gap: 17px;
+    padding: 26px;
+}
+
+.vocab-dialog__heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 2px;
+}
+
+.vocab-dialog__heading h2 {
+    margin: 11px 0 4px;
+    color: #17203b;
+    font-size: 25px;
+    letter-spacing: -0.7px;
+}
+
+.vocab-dialog__heading p {
+    margin: 0;
+    color: #748096;
+    font-size: 12px;
+}
+
+.vocab-dialog__close {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    place-items: center;
+    color: #68738c;
+    background: #f4f5fb;
+    border: 1px solid #e7e9f5;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 22px;
+    line-height: 1;
+}
+
+.vocab-form-field {
+    display: grid;
+    gap: 7px;
+    color: #39445f;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.vocab-form-field input,
+.vocab-form-field select,
+.vocab-form-field textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    color: #17203b;
+    background: #f9faff;
+    border: 1px solid #e2e6f2;
+    border-radius: 11px;
+    outline: 0;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    resize: vertical;
+}
+
+.vocab-form-field input:focus,
+.vocab-form-field select:focus,
+.vocab-form-field textarea:focus {
+    border-color: #a5b4fc;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.09);
+}
+
+.vocab-form-field > span small {
+    color: #8a93a8;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.vocab-form-help {
+    color: #8a93a8;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.vocab-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.vocab-form-error {
+    min-height: 0;
+    margin: -5px 0 0;
+    color: #c2415d;
+    font-size: 11px;
+}
+
+.vocab-form-error:empty {
+    display: none;
+}
+
+.vocab-dialog__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    padding-top: 3px;
+}
+
+html[data-theme="dark"] .vocab-accent-control {
+    color: #b8c1d9;
+    background: #171d34;
+    border-color: #303956;
+}
+
+html[data-theme="dark"] .vocab-accent-control select {
+    color: #eef2ff;
+}
+
+html[data-theme="dark"] .vocab-live-status {
+    color: #a5aec7;
+}
+
+html[data-theme="dark"] .vocab-card__pronunciation {
+    color: #c7d2fe;
+}
+
+html[data-theme="dark"] .vocab-card__pronunciation--hint {
+    color: #a0abc6;
+}
+
+html[data-theme="dark"] .vocab-speak-button {
+    color: #c7d2fe;
+    background: #292f57;
+    border-color: #414b78;
+}
+
+html[data-theme="dark"] .vocab-speak-button:hover {
+    background: #343d70;
+}
+
+html[data-theme="dark"] .vocab-dialog {
+    color: #eef2ff;
+    background: #171d34;
+    border-color: #303956;
+}
+
+html[data-theme="dark"] .vocab-dialog__heading h2 {
+    color: #eef2ff;
+}
+
+html[data-theme="dark"] .vocab-dialog__heading p,
+html[data-theme="dark"] .vocab-form-help {
+    color: #a5aec7;
+}
+
+html[data-theme="dark"] .vocab-dialog__close {
+    color: #c2c9df;
+    background: #252b50;
+    border-color: #394363;
+}
+
+html[data-theme="dark"] .vocab-form-field {
+    color: #cbd5e1;
+}
+
+html[data-theme="dark"] .vocab-form-field input,
+html[data-theme="dark"] .vocab-form-field select,
+html[data-theme="dark"] .vocab-form-field textarea {
+    color: #eef2ff;
+    background: #10172d;
+    border-color: #394363;
+}
+
+html[data-theme="dark"] .vocab-form-field input::placeholder,
+html[data-theme="dark"] .vocab-form-field textarea::placeholder {
+    color: #7f8aa8;
+}
+
+@media (max-width: 900px) {
+    .vocab-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .vocab-section-heading__actions {
+        width: 100%;
+    }
+}
+
+@media (max-width: 650px) {
+    .vocab-section-heading__actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .vocab-toolbar__actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .vocab-accent-control {
+        grid-column: 1 / -1;
+        justify-content: space-between;
+    }
+
+    .vocab-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .vocab-dialog__form {
+        padding: 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vocab-speak-button,
+    .vocab-card__text-action,
+    .vocab-accent-control {
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Extra room for the optional pronunciation line on each card. */
+.vocab-card__flip,
+.vocab-card__inner {
+    min-height: 196px;
+}
+
+@media (max-width: 650px) {
+    .vocab-card__flip,
+    .vocab-card__inner {
+        min-height: 184px;
+    }
+}
+
+
+/* ========================================
+   SPACED REVIEW + STUDY MODES (V3)
+======================================== */
+
+.vocab-study-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: 26px;
+    margin: 0 0 24px;
+    padding: 24px;
+    background:
+        radial-gradient(circle at 95% 5%, rgba(129, 140, 248, 0.15), transparent 35%),
+        linear-gradient(135deg, #f7f7ff, #ffffff);
+    border: 1px solid #e6e8fb;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(79, 70, 229, 0.045);
+}
+
+.vocab-study-panel__copy h3 {
+    margin: 10px 0 5px;
+    color: #20294a;
+    font-size: 21px;
+    letter-spacing: -0.5px;
+}
+
+.vocab-study-panel__copy p {
+    margin: 0;
+    color: #748096;
+    font-size: 12px;
+}
+
+.vocab-study-panel__copy p strong {
+    color: #4f46e5;
+    font-size: 18px;
+}
+
+.vocab-study-panel__controls {
+    display: grid;
+    gap: 10px;
+}
+
+.vocab-study-mode {
+    gap: 5px;
+}
+
+.vocab-study-mode select {
+    min-height: 40px;
+    padding: 9px 11px;
+    color: #39445f;
+    background: #ffffff;
+    border: 1px solid #e2e6f2;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 12px;
+}
+
+.vocab-study-panel__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.vocab-study-panel__buttons .vocab-action-button {
+    flex: 1 1 auto;
+}
+
+.vocab-action-button:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.vocab-card__review-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0 5px 5px;
+    color: #8a93a8;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.vocab-card__review-status.is-due {
+    color: #b7791f;
+}
+
+.vocab-study-dialog {
+    width: min(680px, calc(100% - 28px));
+    max-width: 680px;
+}
+
+.study-session {
+    padding: 27px;
+}
+
+.study-session__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.study-session__header h2 {
+    margin: 10px 0 4px;
+    color: #17203b;
+    font-size: 25px;
+    letter-spacing: -0.8px;
+}
+
+.study-session__header p {
+    margin: 0;
+    color: #748096;
+    font-size: 12px;
+}
+
+.study-session__progress-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 25px 0 8px;
+    color: #7b849a;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.study-session__progress {
+    height: 7px;
+    overflow: hidden;
+    background: #eceeff;
+    border-radius: 999px;
+}
+
+.study-session__progress span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #4f46e5, #8b83ff);
+    border-radius: inherit;
+    transition: width 0.25s ease;
+}
+
+.study-question {
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    padding: 35px 8px 10px;
+    text-align: center;
+}
+
+.study-question__label,
+.study-answer__label {
+    color: #6c63d5;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.study-question__prompt {
+    max-width: 100%;
+    margin: 0;
+    color: #20294a;
+    font-size: clamp(25px, 5vw, 36px);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.study-question__meta {
+    min-height: 18px;
+    margin: 0;
+    color: #8992a8;
+    font-size: 12px;
+}
+
+.study-listen-button {
+    min-width: 145px;
+}
+
+.study-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+    margin: 8px 0;
+}
+
+.study-option {
+    min-height: 52px;
+    padding: 12px;
+    color: #39445f;
+    background: #f7f8ff;
+    border: 1px solid #e4e7f5;
+    border-radius: 12px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.study-option:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: #a5b4fc;
+    background: #eef0ff;
+}
+
+.study-option:disabled {
+    cursor: default;
+}
+
+.study-option.is-correct {
+    color: #176044;
+    background: #e8f8ef;
+    border-color: #9ed7b8;
+}
+
+.study-option.is-wrong {
+    color: #9f334d;
+    background: #fff0f2;
+    border-color: #f0b4c0;
+}
+
+.study-option.is-muted {
+    opacity: 0.55;
+}
+
+.study-answer {
+    width: 100%;
+    padding: 17px 18px;
+    background: #f0fbf5;
+    border: 1px solid #d5f0df;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.study-answer__label {
+    color: #287a58;
+}
+
+.study-answer p {
+    margin: 7px 0 0;
+    color: #176044;
+    font-size: 18px;
+    font-weight: 750;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.study-reveal-button {
+    min-width: 190px;
+}
+
+.study-rating {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.study-rating > p {
+    margin: 0 0 10px;
+    color: #68738c;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.study-rating__buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.study-rating__button {
+    min-height: 43px;
+    padding: 8px 10px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.study-rating__button:hover {
+    transform: translateY(-2px);
+    filter: brightness(0.98);
+}
+
+.study-rating__button--again {
+    color: #a43d50;
+    background: #fff0f2;
+    border-color: #f3c8d0;
+}
+
+.study-rating__button--hard {
+    color: #925a19;
+    background: #fff7e8;
+    border-color: #f2dfb9;
+}
+
+.study-rating__button--good {
+    color: #176044;
+    background: #eaf8f0;
+    border-color: #ccebd9;
+}
+
+.study-rating__button--easy {
+    color: #285b9b;
+    background: #edf5ff;
+    border-color: #cfe2fb;
+}
+
+.study-rating small {
+    display: block;
+    margin-top: 9px;
+    color: #8a93a8;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.study-complete {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    padding: 48px 12px 18px;
+    text-align: center;
+}
+
+.study-complete__icon {
+    display: grid;
+    width: 62px;
+    height: 62px;
+    place-items: center;
+    color: #176044;
+    background: #e5f7ed;
+    border-radius: 50%;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.study-complete h3 {
+    margin: 4px 0 0;
+    color: #20294a;
+    font-size: 25px;
+}
+
+.study-complete p {
+    max-width: 430px;
+    margin: 0 0 8px;
+    color: #748096;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Dark theme */
+html[data-theme="dark"] .vocab-study-panel {
+    background:
+        radial-gradient(circle at 95% 5%, rgba(99, 102, 241, 0.16), transparent 35%),
+        linear-gradient(135deg, #171d34, #151b32);
+    border-color: #303956;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.13);
+}
+
+html[data-theme="dark"] .vocab-study-panel__copy h3,
+html[data-theme="dark"] .study-session__header h2,
+html[data-theme="dark"] .study-question__prompt,
+html[data-theme="dark"] .study-complete h3 {
+    color: #eef2ff;
+}
+
+html[data-theme="dark"] .vocab-study-panel__copy p,
+html[data-theme="dark"] .study-session__header p,
+html[data-theme="dark"] .study-session__progress-row,
+html[data-theme="dark"] .study-question__meta,
+html[data-theme="dark"] .study-rating > p,
+html[data-theme="dark"] .study-rating small,
+html[data-theme="dark"] .study-complete p {
+    color: #a5aec7;
+}
+
+html[data-theme="dark"] .vocab-study-mode select {
+    color: #eef2ff;
+    background: #10172d;
+    border-color: #394363;
+}
+
+html[data-theme="dark"] .vocab-card__review-status {
+    color: #a5aec7;
+}
+
+html[data-theme="dark"] .vocab-card__review-status.is-due {
+    color: #f4c779;
+}
+
+html[data-theme="dark"] .study-session__progress {
+    background: #303858;
+}
+
+html[data-theme="dark"] .study-option {
+    color: #dbe3f7;
+    background: #202747;
+    border-color: #394363;
+}
+
+html[data-theme="dark"] .study-option:hover:not(:disabled) {
+    background: #292f57;
+    border-color: #6366f1;
+}
+
+html[data-theme="dark"] .study-option.is-correct {
+    color: #a7e3c6;
+    background: #173a39;
+    border-color: #28634d;
+}
+
+html[data-theme="dark"] .study-option.is-wrong {
+    color: #ffc0cc;
+    background: #452432;
+    border-color: #824255;
+}
+
+html[data-theme="dark"] .study-answer {
+    background: #173a39;
+    border-color: #28634d;
+}
+
+html[data-theme="dark"] .study-answer__label,
+html[data-theme="dark"] .study-answer p {
+    color: #a7e3c6;
+}
+
+html[data-theme="dark"] .study-complete__icon {
+    color: #a7e3c6;
+    background: #173a39;
+}
+
+@media (max-width: 900px) {
+    .vocab-study-panel {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+}
+
+@media (max-width: 650px) {
+    .vocab-study-panel {
+        padding: 19px;
+    }
+
+    .vocab-study-panel__buttons {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+
+    .study-session {
+        padding: 20px;
+    }
+
+    .study-options {
+        grid-template-columns: 1fr;
+    }
+
+    .study-rating__buttons {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .study-question {
+        padding-top: 27px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .study-session__progress span,
+    .study-option,
+    .study-rating__button {
+        transition-duration: 0.01ms !important;
+    }
+}
